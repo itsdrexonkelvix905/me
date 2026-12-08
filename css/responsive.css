@@ -1,10 +1,110 @@
-@media(max-width:980px){
- #burger{display:grid;place-items:center}.nav-cta{display:none}
- #menu{position:fixed;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:1rem 4vw;border-bottom:1px solid var(--line);margin:0;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s}
- #menu.open{transform:none;opacity:1;visibility:visible}#menu a{padding:.9rem .6rem}.indicator{display:none}
- .hero-grid,.two,#contact .two{grid-template-columns:1fr}section{padding:4.5rem 0}
+/* ============================================================
+   DREXON responsive (v3)  |  tokens come from style.css
+   Breakpoints: 980px (tablet / mobile menu) and 480px (phones)
+   ============================================================ */
+
+/* ---------- Desktop: footer in columns ---------- */
+@media (min-width:981px){
+  .foot{grid-template-columns:1.4fr 1fr auto;align-items:start;gap:2rem}
+  .foot>p:last-child{grid-column:1/-1;padding-top:1.4rem;border-top:1px solid var(--line)}
 }
-@media(max-width:480px){.actions .btn{flex:1 1 100%;justify-content:center}.term{font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:980px){.about-grid{grid-template-columns:1fr}.mobile-cv{display:block;color:var(--p)!important}}
-@media(max-width:480px){.about-timeline-track{padding-left:2.9rem}.about-timeline-marker{left:-2.9rem;width:34px;height:34px}.about-timeline-track:before{left:16px}}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width:980px){
+
+  /* Mobile menu: hangs from the bottom edge of the fixed nav (#nav is its containing block) */
+  #burger{display:grid;place-items:center}
+  .nav-cta,.indicator{display:none}
+  #menu{
+    position:absolute;top:100%;left:0;right:0;margin:0;
+    flex-direction:column;gap:.2rem;padding:1rem 4vw 1.2rem;
+    background:var(--bg2);border-bottom:1px solid var(--line);border-radius:0 0 var(--r) var(--r);
+    box-shadow:0 24px 40px rgba(0,0,0,.45);
+    max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;
+    transform:translateY(-12px);opacity:0;visibility:hidden;
+    transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s
+  }
+  #menu.open{transform:none;opacity:1;visibility:visible}
+  #menu a{padding:.9rem .8rem;font-size:1rem}
+  #menu a.active{background:var(--glass);color:var(--p)}          /* indicator is hidden here */
+  #menu a.mobile-cv{display:block;margin-top:.4rem;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--p)}
+
+  /* Menu open: stop the page behind from scrolling and dim it (a tap on the dim closes the menu) */
+  html.menu-open{overflow:hidden}
+  body::after{content:"";position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+  html.menu-open body::after{opacity:1;pointer-events:auto}
+
+  /* Layout: single column (minmax(0,…) stops long content from stretching the grid) */
+  .hero-grid,.two,#contact .two,.about-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:2rem}
+}
+
+/* ---------- Phones ---------- */
+@media (max-width:480px){
+  .actions .btn{flex:1 1 100%}
+  .term{font-size:12.5px}
+  .card{--pad:1.2rem}
+  dialog{padding:1.2rem}
+  .about-timeline-track{padding-left:2.9rem}
+  .about-timeline-marker{left:-2.9rem;width:34px;height:34px}
+  .about-timeline-track:before{left:16px}
+}
+/* ============================================================
+   DREXON TERMINAL (styles for the self-playing terminal)
+   Put this at the END of your CSS so it wins over older rules.
+   ============================================================ */
+
+/* ---------- Top bar: macOS traffic lights ---------- */
+#term .term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, .04);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+#term .term-bar i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25);
+  font: 700 9px/1 system-ui, sans-serif;
+  font-style: normal;
+}
+#term .term-bar i:nth-child(1) { background: #ff5f57; }   /* close    (red)    */
+#term .term-bar i:nth-child(2) { background: #febc2e; }   /* minimise (yellow) */
+#term .term-bar i:nth-child(3) { background: #28c840; }   /* zoom     (green)  */
+
+/* symbols appear when the pointer is over the bar, like macOS */
+#term .term-bar i::after { color: rgba(0, 0, 0, .55); opacity: 0; transition: opacity .15s; }
+#term .term-bar i:nth-child(1)::after { content: "×"; }
+#term .term-bar i:nth-child(2)::after { content: "−"; }
+#term .term-bar i:nth-child(3)::after { content: "+"; }
+#term .term-bar:hover i::after { opacity: 1; }
+
+/* window title, centred */
+#term .term-bar span {
+  flex: 1;
+  min-width: 0;
+  padding-right: 52px;              /* width of the 3 dots + gaps, so the text is truly centred */
+  text-align: center;
+  font-size: .75rem;
+  color: rgba(255, 255, 255, .55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Output lines ---------- */
+#term .terminal-line { white-space: pre-wrap; word-break: break-word; }
+#term .terminal-line.banner { white-space: pre; overflow: hidden; line-height: 1.15; }
+#term .terminal-line.c { color: var(--accent, #8B3DFF); }   /* prompt + typed command */
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #term .term-bar i::after { transition: none; }
+}

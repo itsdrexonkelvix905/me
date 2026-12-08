@@ -1,15 +1,91 @@
-:root{--bg:#08080D;--bg2:#0C0D14;--card:#10121C;--p:#8B3DFF;--b:#3B82F6;--g:#10B981;--gold:#F5B942;--t:#EDEDF5;--t2:#9293A8;--line:rgba(255,255,255,.09);--r:22px}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--t);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+/* ============================================================
+   DREXON base styles (v3): tokens, reset, type, layout, a11y
+   ============================================================ */
+:root{
+  /* colour */
+  --bg:#08080D;--bg2:#0C0D14;--card:#10121C;
+  --p:#8B3DFF;--b:#3B82F6;--g:#10B981;--gold:#F5B942;
+  --t:#EDEDF5;--t2:#9293A8;--line:rgba(255,255,255,.09);
+  --accent:var(--p);--accent-2:var(--b);          /* aliases used by drexon.js */
+  --grad:linear-gradient(135deg,var(--p),var(--b));
+  --glass:rgba(255,255,255,.04);
+
+  /* shape, depth, motion (reuse these in components.css) */
+  --r:22px;--r-sm:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --glow:0 8px 32px rgba(139,61,255,.25);
+  --ease:cubic-bezier(.22,1,.36,1);--dur:.25s;
+
+  /* layout */
+  --nav-h:80px;                                   /* fixed nav height (anchor offset) */
+  --section-y:clamp(4rem,9vw,6rem);
+
+  color-scheme:dark
+}
+@media (max-width:480px){:root{--r:18px}}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{
+  scroll-behavior:smooth;scroll-padding-top:var(--nav-h);scrollbar-gutter:stable;
+  scrollbar-color:rgba(139,61,255,.55) var(--bg);
+  -webkit-text-size-adjust:100%;accent-color:var(--p)
+}
+body{
+  background:var(--bg);color:var(--t);font:16px/1.65 Inter,system-ui,sans-serif;
+  min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;overflow-x:clip;               /* clip keeps position:sticky working */
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility
+}
+/* soft ambient light behind the page (visible through the odd sections) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 40vmax at 85% -10%,rgba(139,61,255,.14),transparent 60%),
+    radial-gradient(50vmax 40vmax at -10% 45%,rgba(59,130,246,.10),transparent 60%)
+}
+img,svg,canvas,video{max-width:100%}
+img{display:block;height:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+::selection{background:var(--p);color:#fff}
+
+/* ---------- Type ---------- */
 h1,h2,h3,.logo,.btn{font-family:"Space Grotesk",Inter,sans-serif}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
 h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:2rem}
 h3{font-size:1.1rem;margin-bottom:.4rem}
+p{text-wrap:pretty}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{width:min(1180px,92vw);margin:auto}
-section{padding:6rem 0;position:relative}
+p a{color:var(--b);text-decoration:underline;text-decoration-color:rgba(59,130,246,.4);text-underline-offset:3px;transition:text-decoration-color var(--dur)}
+p a:hover{text-decoration-color:currentColor}
+.muted{color:var(--t2)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Layout ---------- */
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{padding:var(--section-y) 0;position:relative}
 section:nth-of-type(even){background:var(--bg2)}
-.muted{color:var(--t2)}.sr,.skip:not(:focus){position:absolute;left:-9999px}
+section+section{border-top:1px solid var(--line)}
+
+/* ---------- Accessibility ---------- */
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 :focus-visible{outline:2px solid var(--b);outline-offset:3px}
-.skip:focus{position:fixed;top:8px;left:8px;z-index:999;background:var(--p);padding:.5rem 1rem;border-radius:10px}
+.skip:focus{position:fixed;top:8px;left:8px;z-index:999;background:var(--p);color:#fff;padding:.5rem 1rem;border-radius:10px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ---------- Print (clean, ink-friendly page) ---------- */
+@media print{
+  #intro,#nav,#toTop,#progress,#glow,canvas,.term,dialog{display:none!important}
+  body{background:#fff;color:#000}
+  body::before{display:none}
+  section{padding:1.5rem 0;background:none!important;border:0}
+  .muted{color:#444}
+}

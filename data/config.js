@@ -1,14 +1,23 @@
-// ===== CENTRAL CONFIG: replace every YOUR_* value. Unset values render as disabled buttons. =====
+// ===== DREXON CENTRAL CONFIG =====
 
 window.CONFIG = {
-    EMAIL: "drexonkelvix@gmail.com",               // e.g. "name@example.com"
-    GITHUB: "YOUR_GITHUB_URL",
-    LINKEDIN: "YOUR_LINKEDIN_URL",
-    INSTAGRAM: "YOUR_INSTAGRAM_URL",
-    YOUTUBE: "YOUR_YOUTUBE_URL",
-    TELEGRAM: "YOUR_TELEGRAM_URL",
-    CV_FILE: "assets/documents/Derek-Johnson-Elvis-CV.pdf", // drop your CV here
-    CONTACT_FORM_ENDPOINT: ""          // Formspree URL, e.g. "https://formspree.io/f/xxxx". Empty = mailto fallback
+    EMAIL: "drexonkelvix@gmail.com",
+
+    GITHUB: "https://github.com/itsdrexonkelvix905",
+
+    LINKEDIN: "https://www.linkedin.com/in/derek-elvis-2813a63b2/",
+
+    INSTAGRAM: "https://www.instagram.com/drexonkelvix905/",
+
+    YOUTUBE: "https://youtube.com/@drexonkelvix905",
+
+    TELEGRAM: "https://t.me/dr3x0n",
+
+    CV_FILE: "assets/documents/Derek-Johnson-Elvis-CV.pdf",
+
+    CONTACT_FORM_ENDPOINT: ""
 };
+
+// ===== CONFIG VALIDATION =====
 
 window.isSet = v => !!v && !/^YOUR_/.test(v);

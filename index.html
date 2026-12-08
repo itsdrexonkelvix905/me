@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DREXON | Derek Johnson Elvis - Computer Engineering Student | Cybersecurity</title>
+<meta name="description" content="Portfolio of Derek Johnson Elvis (DREXON), Computer Engineering student at DIT focused on cybersecurity, offensive security, AI and automation.">
+<meta property="og:title" content="DREXON | Derek Johnson Elvis">
+<meta property="og:description" content="Computer Engineering Student | Cybersecurity">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/images/backgrounds/og.jpg">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+<div id="intro" role="dialog" aria-label="DREXON introduction">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="intro-center">
+    <div class="intro-logo" id="introLogo">DREXON</div>
+    <pre class="boot" id="boot" aria-live="polite"></pre>
+    <div class="welcome" id="welcome">
+      <p>WELCOME TO DREXON.</p>
+      <button class="btn primary" id="enterBtn">ENTER PORTFOLIO</button>
+    </div>
+  </div>
+  <button class="btn ghost skip-intro" id="skipIntro">SKIP INTRO</button>
+</div>
+
+<header id="nav">
+  <a href="#home" class="logo" aria-label="DREXON home">DREXON</a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i data-lucide="menu"></i></button>
+  <nav id="menu" aria-label="Main"><span class="indicator" id="indicator"></span>
+    <a href="#home">01 Home</a><a href="#about">02 About</a><a href="#journey">03 Journey</a><a href="#skills">04 Skills</a>
+    <a href="#projects">05 Projects</a><a href="#writeups">06 Write-ups</a><a href="#certs">07 Certs</a><a href="#contact">08 Contact</a>
+    <a class="mobile-cv" data-cv href="#" download>Download CV</a>
+  </nav>
+  <a class="btn primary nav-cta" data-cv href="#" download>Download CV</a>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="muted" id="heroKicker">Derek Johnson Elvis</p>
+      <h1 id="heroTitle"><span>DREXON</span></h1>
+      <p class="headline">Computer Engineering Student | Cybersecurity</p>
+      <p class="lead">I study Computer Engineering at DIT and learn offensive security by building and breaking things in safe labs. I also explore AI, automation and software.</p>
+      <div class="actions">
+        <a class="btn primary mag" href="#projects">Explore Projects</a>
+        <a class="btn mag" href="#journey">Explore Journey</a>
+        <a class="btn mag" data-cv href="#" download>Download CV</a>
+      </div>
+      <div class="socials" data-socials></div>
+    </div>
+    <div class="hero-side">
+      <div class="avatar" data-img="assets/images/profile/profile.png" data-alt="Derek Johnson Elvis profile photo"></div>
+      <div class="term" id="term" role="application" aria-label="Interactive terminal">
+        <div class="term-bar"><i></i><i></i><i></i><span>Computer Engineering Student | Cybersecurity</span></div>
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+        <label class="term-line"><span class="ps">dr3x0n㉿dr3x0n:~$</span><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about"><div class="wrap">
+  <div class="section-header reveal"><span class="section-label">About Me</span><h2>Who I Am</h2>
+    <p class="muted">Computer Engineering student exploring cybersecurity, intelligent systems and technology innovation.</p></div>
+  <div class="about-grid">
+    <div class="about-image reveal"><div class="avatar sm" data-img="assets/images/profile/profile.png" data-alt="Derek Johnson Elvis profile photo"></div></div>
+    <div class="about-content reveal">
+      <h3>Derek Johnson Elvis <span>— DREXON</span></h3>
+      <p>I am a Computer Engineering student at Dar es Salaam Institute of Technology (DIT), Class BENG25COE, Department of Computer Studies.</p>
+      <p>My primary technical direction is cybersecurity, particularly offensive security, web security, penetration testing fundamentals and vulnerability assessment.</p>
+      <p>I also explore Artificial Intelligence, automation and software engineering, with an interest in building useful tools and intelligent technology platforms.</p>
+      <p>My mission is to continuously learn, build, test, document and improve while sharing knowledge responsibly.</p>
+      <div class="about-meta">
+        <div class="about-meta-item"><strong>Education</strong><span>Dar es Salaam Institute of Technology</span></div>
+        <div class="about-meta-item"><strong>Programme</strong><span>Computer Engineering — BENG25COE</span></div>
+        <div class="about-meta-item"><strong>Focus</strong><span>Cybersecurity &amp; Offensive Security</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="about-timeline">
+    <div class="about-timeline-heading reveal"><span class="section-label">What I Explore</span><h3>My Areas of Focus</h3>
+      <p class="muted">Interests, technical direction and continuous development.</p></div>
+    <div class="about-timeline-track">
+      <article class="about-timeline-item reveal"><div class="about-timeline-marker"><i data-lucide="shield-check"></i></div>
+        <div class="about-timeline-card"><span class="about-timeline-number">01 / SECURITY</span><h3>Offensive Security</h3><p>Penetration testing fundamentals, web security, vulnerability assessment, ethical hacking and responsible security testing.</p>
+        <div class="about-tags"><span>Web Security</span><span>Penetration Testing</span><span>Linux</span></div></div></article>
+      <article class="about-timeline-item reveal"><div class="about-timeline-marker"><i data-lucide="users"></i></div>
+        <div class="about-timeline-card"><span class="about-timeline-number">02 / LEADERSHIP</span><h3>Leadership &amp; Collaboration</h3><p>Developing leadership skills through cybersecurity mentorship, teamwork, knowledge sharing and collaborative technical activities.</p>
+        <div class="about-tags"><span>Mentorship</span><span>Teamwork</span><span>Knowledge Sharing</span></div></div></article>
+      <article class="about-timeline-item reveal"><div class="about-timeline-marker"><i data-lucide="brain-circuit"></i></div>
+        <div class="about-timeline-card"><span class="about-timeline-number">03 / INTELLIGENCE</span><h3>AI &amp; Automation</h3><p>Exploring artificial intelligence, autonomous agents, intelligent applications and workflow automation.</p>
+        <div class="about-tags"><span>AI Agents</span><span>Automation</span><span>Intelligent Systems</span></div></div></article>
+      <article class="about-timeline-item reveal"><div class="about-timeline-marker"><i data-lucide="code-2"></i></div>
+        <div class="about-timeline-card"><span class="about-timeline-number">04 / DEVELOPMENT</span><h3>Software Engineering</h3><p>Programming, application development, system design and building practical software solutions.</p>
+        <div class="about-tags"><span>Programming</span><span>Development</span><span>System Design</span></div></div></article>
+      <article class="about-timeline-item reveal"><div class="about-timeline-marker"><i data-lucide="flask-conical"></i></div>
+        <div class="about-timeline-card"><span class="about-timeline-number">05 / RESEARCH</span><h3>Research &amp; Practical Labs</h3><p>Hands-on cybersecurity labs, technical experiments, research documentation and continuous practical learning.</p>
+        <div class="about-tags"><span>Security Labs</span><span>Research</span><span>Documentation</span></div></div></article>
+      <article class="about-timeline-item reveal"><div class="about-timeline-marker"><i data-lucide="rocket"></i></div>
+        <div class="about-timeline-card"><span class="about-timeline-number">06 / INNOVATION</span><h3>Technology Entrepreneurship</h3><p>Building technology products, digital platforms, innovative solutions and long-term technology ventures.</p>
+        <div class="about-tags"><span>Innovation</span><span>Product Building</span><span>Startups</span></div></div></article>
+    </div>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap"><h2>Journey</h2><div class="timeline" id="timeline"><span class="tl-line"><span id="tlFill"></span></span></div></div></section>
+<section id="skills"><div class="wrap"><h2>Skills</h2><div id="skillsGrid" class="cards2"></div></div></section>
+<section id="projects"><div class="wrap"><h2>Projects</h2><div id="projectGrid" class="cards3"></div></div></section>
+<section id="writeups"><div class="wrap"><h2>Write-ups</h2>
+  <div class="tools"><label class="sr" for="wsSearch">Search write-ups</label><input id="wsSearch" type="search" placeholder="Search write-ups"><div id="wsFilters" class="chips" role="group" aria-label="Filter by category"></div></div>
+  <div id="wsGrid" class="cards3"></div></div></section>
+<section id="certs"><div class="wrap"><h2>Certs</h2><div id="certFilters" class="chips" role="group" aria-label="Filter certificates"></div><div id="certGrid" class="cards3"></div></div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact</h2>
+  <div class="two">
+    <form id="form" novalidate class="card">
+      <label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"><small class="err" data-for="name"></small>
+      <label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><small class="err" data-for="email"></small>
+      <label for="f-subject">Subject</label><input id="f-subject" name="subject" required><small class="err" data-for="subject"></small>
+      <label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required></textarea><small class="err" data-for="message"></small>
+      <button class="btn primary mag" type="submit">Send message</button>
+      <p id="formStatus" role="status" class="muted"></p>
+    </form>
+    <div class="stack"><a class="card link-card" data-email href="#"><i data-lucide="mail"></i><span data-email-text>Email</span></a>
+      <div class="socials big" data-socials></div>
+      <a class="btn mag" data-cv href="#" download>Download CV</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div><strong class="logo">DREXON</strong><p class="muted">Derek Johnson Elvis. Computer Engineering student building skills in cybersecurity.</p></div>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#writeups">Write-ups</a><a href="#contact">Contact</a></nav>
+  <div class="socials" data-socials></div>
+  <p class="muted">&copy; <span id="year"></span> Derek Johnson Elvis (DREXON)</p>
+</div></footer>
+<button id="toTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+<dialog id="modal"><button class="close" id="modalClose" aria-label="Close"><i data-lucide="x"></i></button><div id="modalBody"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="data/config.js"></script><script src="data/skills.js"></script><script src="data/journey.js"></script>
+<script src="data/projects.js"></script><script src="data/writeups.js"></script><script src="data/certificates.js"></script>
+<script src="js/three-scene.js"></script><script src="js/terminal.js"></script><script src="js/navigation.js"></script>
+<script src="js/animations.js"></script><script src="js/contact.js"></script><script src="script.js"></script>
+</body></html>

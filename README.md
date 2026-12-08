@@ -49,3 +49,4 @@ Update the domain in `robots.txt` and `sitemap.xml` after deploying.
 ## Notes
 - The intro plays once per browser session (sessionStorage) and has a skip button. It is skipped under reduced-motion.
 - Leadership is shown inside Journey as community involvement. No official title is claimed.
+# me

@@ -3,8 +3,8 @@
 window.SKILLS = {
     "Programming": [
         ["Python", "Practising", 55],
-        ["C", "Learning", 45],
-        ["C++", "Learning", 40],
+        ["C#", "Learning", 45],
+        ["C", "Learning", 40],
         ["JavaScript", "Practising", 50],
         ["HTML", "Comfortable", 70],
         ["CSS", "Comfortable", 65]

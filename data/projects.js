@@ -18,7 +18,7 @@ window.PROJECTS = [
         cat: "Lab",
         status: "In Progress",
         tech: ["Linux", "Virtual Machine", "Privilege Escalation"],
-        image: "assets/images/projects/ccd-hackbox.png",
+        image: "assets/images/projects/ccdhackbox.jpeg",
         github: "",
         demo: "",
         desc: "A deliberately vulnerable Linux virtual machine designed for practicing Linux privilege escalation and cybersecurity skills."

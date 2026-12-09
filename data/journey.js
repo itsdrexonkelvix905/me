@@ -14,7 +14,7 @@ window.JOURNEY = [
     {
         t: "Programming foundations",
         s: "In Progress",
-        d: "Building fundamentals in Python, C, C++ and web technologies."
+        d: "Building fundamentals in Python, C#, C and web technologies."
     },
     {
         t: "Networking and Linux learning",

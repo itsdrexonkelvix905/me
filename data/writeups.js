@@ -1,7 +1,7 @@
 // Add articles. body = array of paragraphs. Categories list is fixed in script.js (WRITEUP_CATS).
 
 window.WRITEUPS = [
-    {
+   /* {
         id: "template",
         title: "Your first write-up (template)",
         desc: "Placeholder entry showing the article layout. Replace it with your own writing.",
@@ -14,5 +14,5 @@ window.WRITEUPS = [
             "This is the reusable article template. Edit data/writeups.js to replace this entry.",
             "Each paragraph in the body array becomes one paragraph in the reader."
         ]
-    }
+    }*/
 ];

@@ -28,39 +28,82 @@ const CERT_CATS = [
   "Other Achievements"
 ];
 
-const esc = s =>
-  String(s ?? "").replace(/[&<>"']/g, c => ({
+const hasValue = value =>
+  value !== undefined &&
+  value !== null &&
+  String(value).trim() !== "" &&
+  !String(value).startsWith("YOUR_");
+
+const esc = value =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#39;"
-  }[c]));
+  }[char]));
 
-const img = (src, alt) =>
-  `<img loading="lazy" decoding="async"
-    src="${esc(src)}"
-    alt="${esc(alt)}"
-    onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add image: '+this.getAttribute('src')}))">`;
+const img = (src, alt = "Portfolio image") => {
+  if (!hasValue(src)) {
+    return `<div class="ph">Image not added yet</div>`;
+  }
 
-const icon = n =>
-  `<i data-lucide="${n}" aria-hidden="true"></i>`;
+  return `
+    <img
+      src="${esc(src)}"
+      alt="${esc(alt)}"
+      loading="lazy"
+      decoding="async"
+      onerror="
+        const fallback = document.createElement('div');
+        fallback.className = 'ph';
+        fallback.textContent = 'Image unavailable';
+        this.replaceWith(fallback);
+      "
+    >
+  `;
+};
+
+const icon = name =>
+  `<i data-lucide="${esc(name)}" aria-hidden="true"></i>`;
 
 const linkBtn = (url, label, cls = "btn") =>
-  isSet(url)
-    ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-    : `<span class="${cls}" aria-disabled="true" title="Not available yet">${label}</span>`;
+  hasValue(url)
+    ? `
+      <a
+        class="${cls}"
+        href="${esc(url)}"
+        target="_blank"
+        rel="noopener noreferrer">
+        ${label}
+      </a>
+    `
+    : `
+      <span
+        class="${cls}"
+        aria-disabled="true"
+        title="Not available yet">
+        ${label}
+      </span>
+    `;
+
+const safeArray = value =>
+  Array.isArray(value) ? value : [];
 
 DX.reduced = () =>
-  matchMedia("(prefers-reduced-motion:reduce)").matches;
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-DX.toast = msg => {
-  const t = document.createElement("div");
-  t.className = "toast";
-  t.setAttribute("role", "status");
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 4000);
+DX.toast = message => {
+  const toast = document.createElement("div");
+
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  toast.textContent = message;
+
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.remove(), 4000);
 };
 
 
@@ -69,25 +112,22 @@ DX.toast = msg => {
 // ============================================================
 
 function setupCV() {
-  const file = CONFIG.CV_FILE;
-  let missing = !isSet(file);
+  const file = CONFIG?.CV_FILE || "";
+  const missing = !hasValue(file);
 
-  if (!missing && location.protocol !== "file:") {
-    fetch(file, { method: "HEAD" })
-      .then(r => {
-        missing = r.status === 404;
-      })
-      .catch(() => {});
-  }
+  $$("[data-cv]").forEach(link => {
+    if (!missing) {
+      link.href = file;
+    } else {
+      link.removeAttribute("href");
+    }
 
-  $$("[data-cv]").forEach(a => {
-    a.href = file;
-    a.innerHTML = icon("download") + "Download CV";
+    link.innerHTML = icon("download") + "Download CV";
 
-    a.addEventListener("click", e => {
+    link.addEventListener("click", event => {
       if (missing) {
-        e.preventDefault();
-        DX.toast("CV not added yet. Put your PDF at " + file);
+        event.preventDefault();
+        DX.toast("CV not added yet. Add your PDF in the configured location.");
       }
     });
   });
@@ -99,6 +139,8 @@ function setupCV() {
 // ============================================================
 
 function renderSocials() {
+  if (typeof CONFIG === "undefined") return;
+
   const socials = [
     ["github", "GitHub", CONFIG.GITHUB],
     ["linkedin", "LinkedIn", CONFIG.LINKEDIN],
@@ -113,14 +155,14 @@ function renderSocials() {
 
   $$("[data-socials]").forEach(container => {
     container.innerHTML = socials.map(([iconName, label, url]) => {
-      if (isSet(url)) {
+      if (hasValue(url)) {
         return `
           <a
             href="${esc(url)}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="${label}"
-            title="${label}">
+            aria-label="${esc(label)}"
+            title="${esc(label)}">
             ${icon(iconName)}
           </a>
         `;
@@ -130,7 +172,7 @@ function renderSocials() {
         <span
           class="social-disabled"
           aria-disabled="true"
-          title="${label}: set the link in data/config.js">
+          title="${esc(label)}: set the link in data/config.js">
           ${icon(iconName)}
         </span>
       `;
@@ -144,63 +186,78 @@ function renderSocials() {
 // ============================================================
 
 function renderStatic() {
-  $("#year").textContent = new Date().getFullYear();
+  const year = $("#year");
 
-  $$("[data-img]").forEach(e => {
-    e.innerHTML = img(e.dataset.img, e.dataset.alt);
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  $$("[data-img]").forEach(element => {
+    element.innerHTML = img(
+      element.dataset.img,
+      element.dataset.alt || "Portfolio image"
+    );
   });
 
-  // Render all configured social accounts
   renderSocials();
-
   setupCV();
 
-  const em = $("[data-email]");
-  const emText = $("[data-email-text]");
+  const email = $("[data-email]");
+  const emailText = $("[data-email-text]");
 
-  if (em && emText) {
-    if (isSet(CONFIG.EMAIL)) {
-      em.href = "mailto:" + CONFIG.EMAIL;
-      emText.textContent = CONFIG.EMAIL;
+  if (email && emailText) {
+    if (hasValue(CONFIG?.EMAIL)) {
+      email.href = "mailto:" + CONFIG.EMAIL;
+      emailText.textContent = CONFIG.EMAIL;
     } else {
-      em.removeAttribute("href");
-      em.setAttribute("aria-disabled", "true");
-      emText.textContent = "Email not set yet (data/config.js)";
+      email.removeAttribute("href");
+      email.setAttribute("aria-disabled", "true");
+      emailText.textContent = "Email not set yet";
     }
   }
 
-  $("#timeline").insertAdjacentHTML(
-    "beforeend",
-    JOURNEY.map(j => `
-      <article class="card tl-item">
-        <span class="st ${esc(String(j.s || "").replace(" ", ""))}">
-          ${esc(j.s)}${j.date ? " · " + esc(j.date) : ""}
-        </span>
-        <h3>${esc(j.t)}</h3>
-        <p>${esc(j.d)}</p>
-      </article>
-    `).join("")
-  );
+  const timeline = $("#timeline");
 
-  $("#skillsGrid").innerHTML = Object.entries(SKILLS)
-    .map(([k, v]) => `
-      <article class="card sk-card">
-        <h3>${esc(k)}</h3>
-        ${v.map(s => `
-          <div class="sk">
-            <div>
-              <span>${esc(s[0])}</span>
-              ${s[2] ? `
-                <div class="bar">
-                  <i data-w="${+s[2]}"></i>
-                </div>
-              ` : ""}
-            </div>
-            <small>${esc(s[1])}</small>
-          </div>
-        `).join("")}
+  if (timeline && typeof JOURNEY !== "undefined") {
+    timeline.innerHTML = safeArray(JOURNEY).map(item => `
+      <article class="card tl-item">
+        <span class="st ${esc(String(item.s || "").replace(/\s/g, ""))}">
+          ${esc(item.s)}
+          ${item.date ? " · " + esc(item.date) : ""}
+        </span>
+
+        <h3>${esc(item.t)}</h3>
+        <p>${esc(item.d)}</p>
       </article>
     `).join("");
+  }
+
+  const skillsGrid = $("#skillsGrid");
+
+  if (skillsGrid && typeof SKILLS !== "undefined") {
+    skillsGrid.innerHTML = Object.entries(SKILLS || {})
+      .map(([category, skills]) => `
+        <article class="card sk-card">
+          <h3>${esc(category)}</h3>
+
+          ${safeArray(skills).map(skill => `
+            <div class="sk">
+              <div>
+                <span>${esc(skill[0])}</span>
+
+                ${skill[2] ? `
+                  <div class="bar">
+                    <i data-w="${Math.min(100, Math.max(0, Number(skill[2]) || 0))}"></i>
+                  </div>
+                ` : ""}
+              </div>
+
+              <small>${esc(skill[1])}</small>
+            </div>
+          `).join("")}
+        </article>
+      `).join("");
+  }
 }
 
 
@@ -209,53 +266,81 @@ function renderStatic() {
 // ============================================================
 
 function renderProjects() {
-  $("#projectGrid").innerHTML = PROJECTS.map((p, i) => `
-    <article class="card tilt">
-      <div class="thumb">
-        ${img(p.image, p.name + " screenshot")}
-      </div>
+  const grid = $("#projectGrid");
 
-      <span class="st ${esc(String(p.status || "").replace(" ", ""))}">
-        ${esc(p.status)}
-      </span>
+  if (!grid || typeof PROJECTS === "undefined") return;
 
-      <span class="muted">${esc(p.cat)}</span>
-      <h3>${esc(p.name)}</h3>
-      <p>${esc(p.desc)}</p>
+  const projects = safeArray(PROJECTS);
 
-      <div>
-        ${p.tech.map(t => `
-          <span class="tag">${esc(t)}</span>
-        `).join("")}
-      </div>
+  grid.innerHTML = projects.length
+    ? projects.map((project, index) => `
+      <article class="card tilt">
 
-      <div class="actions">
-        <button class="btn" data-proj="${i}">View details</button>
-        ${linkBtn(p.github, "GitHub")}
-        ${linkBtn(p.demo, "Live demo")}
-      </div>
-    </article>
-  `).join("");
+        <div class="thumb project-thumb">
+          ${img(project.image, project.name + " screenshot")}
+        </div>
 
-  $$("[data-proj]").forEach(b => {
-    b.addEventListener("click", () => {
-      const p = PROJECTS[b.dataset.proj];
+        <span class="st ${esc(String(project.status || "").replace(/\s/g, ""))}">
+          ${esc(project.status)}
+        </span>
 
-      openModal(`
-        <h3>${esc(p.name)}</h3>
-        <span class="st">${esc(p.status)} · ${esc(p.cat)}</span>
-        ${img(p.image, p.name + " screenshot")}
-        <p>${esc(p.desc)}</p>
+        <span class="muted">${esc(project.cat)}</span>
 
-        <div>
-          ${p.tech.map(t => `
-            <span class="tag">${esc(t)}</span>
+        <h3>${esc(project.name)}</h3>
+
+        <p>${esc(project.desc)}</p>
+
+        <div class="project-tech">
+          ${safeArray(project.tech).map(technology => `
+            <span class="tag">${esc(technology)}</span>
           `).join("")}
         </div>
 
         <div class="actions">
-          ${linkBtn(p.github, "GitHub")}
-          ${linkBtn(p.demo, "Live demo")}
+          <button class="btn" type="button" data-proj="${index}">
+            View details
+          </button>
+
+          ${linkBtn(project.github, "GitHub")}
+          ${linkBtn(project.demo, "Live demo")}
+        </div>
+
+      </article>
+    `).join("")
+    : `<p class="empty">No projects added yet.</p>`;
+
+  $$("[data-proj]", grid).forEach(button => {
+    button.addEventListener("click", () => {
+      const project = projects[Number(button.dataset.proj)];
+
+      if (!project) return;
+
+      openModal(`
+        <div class="project-modal">
+
+          <h3>${esc(project.name)}</h3>
+
+          <span class="st">
+            ${esc(project.status)} · ${esc(project.cat)}
+          </span>
+
+          <div class="modal-project-image">
+            ${img(project.image, project.name + " screenshot")}
+          </div>
+
+          <p>${esc(project.desc)}</p>
+
+          <div class="project-tech">
+            ${safeArray(project.tech).map(technology => `
+              <span class="tag">${esc(technology)}</span>
+            `).join("")}
+          </div>
+
+          <div class="actions">
+            ${linkBtn(project.github, "GitHub")}
+            ${linkBtn(project.demo, "Live demo")}
+          </div>
+
         </div>
       `);
     });
@@ -267,26 +352,30 @@ function renderProjects() {
 // FILTER CHIPS
 // ============================================================
 
-function chips(el, cats, cb) {
-  el.innerHTML = ["All", ...cats]
-    .map((c, i) => `
+function chips(element, categories, callback) {
+  if (!element) return;
+
+  element.innerHTML = ["All", ...categories]
+    .map((category, index) => `
       <button
         class="chip"
-        aria-pressed="${i === 0}"
-        data-c="${esc(c)}">
-        ${esc(c)}
+        type="button"
+        aria-pressed="${index === 0}"
+        data-c="${esc(category)}">
+        ${esc(category)}
       </button>
     `).join("");
 
-  el.addEventListener("click", e => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
+  element.addEventListener("click", event => {
+    const button = event.target.closest(".chip");
 
-    $$(".chip", el).forEach(x => {
-      x.setAttribute("aria-pressed", x === b);
+    if (!button || !element.contains(button)) return;
+
+    $$(".chip", element).forEach(chip => {
+      chip.setAttribute("aria-pressed", String(chip === button));
     });
 
-    cb(b.dataset.c);
+    callback(button.dataset.c);
   });
 }
 
@@ -296,98 +385,129 @@ function chips(el, cats, cb) {
 // ============================================================
 
 function renderWriteups() {
-  let cat = "All";
-  let q = "";
-  let first = true;
+  const grid = $("#wsGrid");
+  const filters = $("#wsFilters");
+  const search = $("#wsSearch");
+
+  if (!grid || typeof WRITEUPS === "undefined") return;
+
+  let category = "All";
+  let query = "";
+  let firstRender = true;
+
+  const writeups = safeArray(WRITEUPS);
 
   const draw = () => {
-    const list = WRITEUPS.filter(w =>
-      (cat === "All" || w.cat === cat) &&
-      (w.title + w.desc + w.tags.join(" "))
-        .toLowerCase()
-        .includes(q)
-    );
+    const list = writeups.filter(writeup => {
+      const text = [
+        writeup.title,
+        writeup.desc,
+        ...safeArray(writeup.tags)
+      ].join(" ").toLowerCase();
 
-    $("#wsGrid").innerHTML = list.length
-      ? list.map(w => `
-          <article class="card">
-            <div class="thumb">
-              ${img(w.cover, w.title + " cover")}
-            </div>
+      return (
+        (category === "All" || writeup.cat === category) &&
+        text.includes(query)
+      );
+    });
 
-            <span class="muted">
-              ${esc(w.cat)}
-              ${w.date ? " · " + esc(w.date) : ""}
-              · ${esc(w.read)}
-            </span>
+    grid.innerHTML = list.length
+      ? list.map(writeup => `
+        <article class="card">
 
-            <h3>${esc(w.title)}</h3>
-            <p>${esc(w.desc)}</p>
+          <div class="thumb">
+            ${img(writeup.cover, writeup.title + " cover")}
+          </div>
 
-            <div>
-              ${w.tags.map(t => `
-                <span class="tag">${esc(t)}</span>
-              `).join("")}
-            </div>
+          <span class="muted">
+            ${esc(writeup.cat)}
+            ${writeup.date ? " · " + esc(writeup.date) : ""}
+            ${writeup.read ? " · " + esc(writeup.read) : ""}
+          </span>
 
-            <div class="actions">
-              <button class="btn" data-w="${esc(w.id)}">
-                Read article
-              </button>
-            </div>
-          </article>
-        `).join("")
+          <h3>${esc(writeup.title)}</h3>
+
+          <p>${esc(writeup.desc)}</p>
+
+          <div>
+            ${safeArray(writeup.tags).map(tag => `
+              <span class="tag">${esc(tag)}</span>
+            `).join("")}
+          </div>
+
+          <div class="actions">
+            <button
+              class="btn"
+              type="button"
+              data-w="${esc(writeup.id)}">
+              Read article
+            </button>
+          </div>
+
+        </article>
+      `).join("")
       : `
-          <p class="empty">
-            No write-ups match. Clear the search or pick another category.
-          </p>
-        `;
+        <p class="empty">
+          No write-ups match your search.
+        </p>
+      `;
 
-    if (!first && window.gsap && !DX.reduced()) {
-      gsap.from("#wsGrid .card", {
+    if (!firstRender && window.gsap && !DX.reduced()) {
+      gsap.from(`${"#wsGrid"} .card`, {
         y: 16,
         opacity: 0,
-        stagger: .05,
-        duration: .4,
+        stagger: 0.05,
+        duration: 0.4,
         clearProps: "opacity,transform"
       });
     }
 
-    first = false;
+    firstRender = false;
 
-    $$("[data-w]").forEach(b => {
-      b.addEventListener("click", () => {
-        const w = WRITEUPS.find(x => x.id === b.dataset.w);
-        if (!w) return;
+    $$("[data-w]", grid).forEach(button => {
+      button.addEventListener("click", () => {
+        const writeup = writeups.find(
+          item => String(item.id) === button.dataset.w
+        );
+
+        if (!writeup) return;
 
         openModal(`
-          <h3>${esc(w.title)}</h3>
+          <div class="writeup-modal">
 
-          <span class="muted">
-            ${esc(w.cat)}
-            ${w.date ? " · " + esc(w.date) : ""}
-            · ${esc(w.read)}
-          </span>
+            <h3>${esc(writeup.title)}</h3>
 
-          ${img(w.cover, w.title + " cover")}
+            <span class="muted">
+              ${esc(writeup.cat)}
+              ${writeup.date ? " · " + esc(writeup.date) : ""}
+              ${writeup.read ? " · " + esc(writeup.read) : ""}
+            </span>
 
-          ${w.body.map(p => `
-            <p>${esc(p)}</p>
-          `).join("")}
+            ${img(writeup.cover, writeup.title + " cover")}
+
+            ${safeArray(writeup.body).map(paragraph => `
+              <p>${esc(paragraph)}</p>
+            `).join("")}
+
+          </div>
         `);
       });
     });
+
+    window.lucide?.createIcons();
   };
 
-  chips($("#wsFilters"), WRITEUP_CATS, c => {
-    cat = c;
+  chips(filters, WRITEUP_CATS, selected => {
+    category = selected;
     draw();
   });
 
-  $("#wsSearch").addEventListener("input", e => {
-    q = e.target.value.trim().toLowerCase();
-    draw();
-  });
+  if (search) {
+    search.addEventListener("input", event => {
+      query = event.target.value.trim().toLowerCase();
+      draw();
+    });
+  }
 
   draw();
 }
@@ -398,73 +518,129 @@ function renderWriteups() {
 // ============================================================
 
 function renderCerts() {
-  let cat = "All";
+  const grid = $("#certGrid");
+  const filters = $("#certFilters");
 
-  const isPdf = f => /\.pdf$/i.test(f);
+  if (!grid || typeof CERTS === "undefined") return;
+
+  let category = "All";
+
+  const certificates = safeArray(CERTS);
+
+  const isPdf = file =>
+    /\.pdf(?:$|[?#])/i.test(String(file || ""));
 
   const draw = () => {
-    const list = CERTS.filter(c =>
-      cat === "All" || c.cat === cat
+    const list = certificates.filter(certificate =>
+      category === "All" || certificate.cat === category
     );
 
-    $("#certGrid").innerHTML = list.map(c => `
-      <article class="card">
-        <div class="thumb">
-          ${isPdf(c.file)
-            ? `<div class="ph">PDF certificate</div>`
-            : img(c.file, c.title)}
-        </div>
+    grid.innerHTML = list.length
+      ? list.map(certificate => {
+        const originalIndex = certificates.indexOf(certificate);
 
-        <span class="muted">
-          ${esc(c.cat)}
-          ${c.placeholder ? " · placeholder" : ""}
-        </span>
+        return `
+          <article class="card">
 
-        <h3>${esc(c.title)}</h3>
+            <div class="thumb cert-thumb">
+              ${isPdf(certificate.file)
+                ? `
+                  <div class="ph cert-pdf-placeholder">
+                    <i data-lucide="file-pdf"></i>
+                    <span>PDF Certificate</span>
+                  </div>
+                `
+                : img(certificate.file, certificate.title)}
+            </div>
 
-        <p>
-          ${esc(c.org)}
-          ${c.date ? " · " + esc(c.date) : ""}
-          ${c.id ? "<br>ID: " + esc(c.id) : ""}
-        </p>
+            <span class="muted">
+              ${esc(certificate.cat)}
+              ${certificate.placeholder ? " · placeholder" : ""}
+            </span>
 
-        <div class="actions">
-          <button
-            class="btn"
-            data-cert="${CERTS.indexOf(c)}"
-            ${c.placeholder ? "disabled aria-disabled=true" : ""}>
-            View certificate
-          </button>
+            <h3>${esc(certificate.title)}</h3>
 
-          ${linkBtn(c.verify, "Verify")}
-        </div>
-      </article>
-    `).join("");
+            <p>
+              ${esc(certificate.org)}
+              ${certificate.date ? " · " + esc(certificate.date) : ""}
+              ${certificate.id ? "<br>ID: " + esc(certificate.id) : ""}
+            </p>
 
-    $$("[data-cert]").forEach(b => {
-      b.addEventListener("click", () => {
-        const c = CERTS[b.dataset.cert];
-        if (!c) return;
+            <div class="actions">
 
-        openModal(
-          `<h3>${esc(c.title)}</h3>` +
-          (isPdf(c.file)
-            ? `
-              <iframe
-                src="${esc(c.file)}"
-                title="${esc(c.title)}"
-                loading="lazy"
-                style="width:100%;height:60vh;border:0;margin-top:1rem">
-              </iframe>
-            `
-            : img(c.file, c.title))
-        );
+              <button
+                class="btn"
+                type="button"
+                data-cert="${originalIndex}"
+                ${certificate.placeholder ? "disabled" : ""}>
+                View certificate
+              </button>
+
+              ${linkBtn(certificate.verify, "Verify")}
+
+            </div>
+
+          </article>
+        `;
+      }).join("")
+      : `<p class="empty">No certificates in this category.</p>`;
+
+    $$("[data-cert]", grid).forEach(button => {
+      button.addEventListener("click", () => {
+        const certificate =
+          certificates[Number(button.dataset.cert)];
+
+        if (!certificate || certificate.placeholder) return;
+
+        const file = certificate.file;
+
+        if (!hasValue(file)) {
+          DX.toast("Certificate file is not available.");
+          return;
+        }
+
+        const content = isPdf(file)
+          ? `
+            <iframe
+              class="certificate-pdf"
+              src="${esc(file)}"
+              title="${esc(certificate.title)}"
+              loading="lazy">
+            </iframe>
+          `
+          : `
+            <div class="certificate-modal-image">
+              ${img(file, certificate.title)}
+            </div>
+          `;
+
+        openModal(`
+          <div class="certificate-modal">
+
+            <h3>${esc(certificate.title)}</h3>
+
+            <p>
+              ${esc(certificate.org)}
+              ${certificate.date ? " · " + esc(certificate.date) : ""}
+            </p>
+
+            ${content}
+
+            <div class="actions">
+              ${linkBtn(file, "Open certificate")}
+              ${linkBtn(certificate.verify, "Verify")}
+            </div>
+
+          </div>
+        `);
       });
     });
+
+    window.lucide?.createIcons();
   };
 
-  chips($("#certFilters"), CERT_CATS, c => {
-    cat = c;
+  chips(filters, CERT_CATS, selected => {
+    category = selected;
     draw();
   });
 
@@ -477,36 +653,44 @@ function renderCerts() {
 // ============================================================
 
 function openModal(html) {
-  $("#modalBody").innerHTML = html;
-  $("#modal").showModal();
+  const modal = $("#modal");
+  const body = $("#modalBody");
+
+  if (!modal || !body) {
+    console.error("Modal elements not found.");
+    return;
+  }
+
+  body.innerHTML = html;
+
+  if (!modal.open) {
+    modal.showModal();
+  }
+
   window.lucide?.createIcons();
 }
 
 function setupModal() {
-  const m = $("#modal");
-  if (!m) return;
+  const modal = $("#modal");
+
+  if (!modal) return;
 
   $("#modalClose")?.addEventListener("click", () => {
-    m.close();
+    modal.close();
   });
 
-  m.addEventListener("click", e => {
-    if (e.target !== m) return;
-
-    const r = m.getBoundingClientRect();
-
-    if (
-      e.clientX < r.left ||
-      e.clientX > r.right ||
-      e.clientY < r.top ||
-      e.clientY > r.bottom
-    ) {
-      m.close();
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      modal.close();
     }
   });
 
-  m.addEventListener("close", () => {
-    $("#modalBody").innerHTML = "";
+  modal.addEventListener("close", () => {
+    const body = $("#modalBody");
+
+    if (body) {
+      body.innerHTML = "";
+    }
   });
 }
 
@@ -525,6 +709,10 @@ function runIntro() {
 
   const boot = $("#boot");
   const welcome = $("#welcome");
+  const logo = $("#introLogo");
+  const canvas = $("#introCanvas");
+  const skipButton = $("#skipIntro");
+  const enterButton = $("#enterBtn");
 
   let seen = false;
 
@@ -541,12 +729,13 @@ function runIntro() {
   let scene = null;
   let finished = false;
 
-  const onKey = e => {
-    if (e.key === "Escape") done();
+  const onKey = event => {
+    if (event.key === "Escape") done();
   };
 
   const done = () => {
     if (finished) return;
+
     finished = true;
 
     try {
@@ -561,7 +750,10 @@ function runIntro() {
     startSite();
 
     const end = () => {
-      if (scene) scene.destroy();
+      if (scene) {
+        scene.destroy?.();
+      }
+
       intro.remove();
     };
 
@@ -569,7 +761,7 @@ function runIntro() {
       gsap.to(intro, {
         opacity: 0,
         scale: 1.08,
-        duration: .7,
+        duration: 0.7,
         onComplete: end
       });
     } else {
@@ -579,12 +771,13 @@ function runIntro() {
 
   document.body.style.overflow = "hidden";
 
-  scene = DX.makeScene($("#introCanvas"), "intro");
+  if (canvas && typeof DX.makeScene === "function") {
+    scene = DX.makeScene(canvas, "intro");
+    scene?.start?.();
+  }
 
-  if (scene) {
-    scene.start();
-  } else {
-    $("#introCanvas").hidden = true;
+  if (!scene && canvas) {
+    canvas.hidden = true;
   }
 
   const lines = [
@@ -594,66 +787,80 @@ function runIntro() {
     "IDENTITY VERIFIED."
   ];
 
-  $("#skipIntro").addEventListener("click", done);
-  $("#enterBtn").addEventListener("click", done);
+  skipButton?.addEventListener("click", done);
+  enterButton?.addEventListener("click", done);
 
   document.addEventListener("keydown", onKey);
 
   const showWelcome = () => {
-    welcome.classList.add("on");
-    welcome.style.opacity = 1;
-    $("#enterBtn").focus();
+    welcome?.classList.add("on");
+
+    if (welcome) {
+      welcome.style.opacity = "1";
+    }
+
+    enterButton?.focus();
   };
 
   if (!window.gsap) {
-    if (boot) boot.textContent = lines.join("\n");
-    $("#introLogo").style.opacity = 1;
+    if (boot) {
+      boot.textContent = lines.join("\n");
+    }
+
+    if (logo) {
+      logo.style.opacity = "1";
+    }
+
     showWelcome();
     return;
   }
 
-  const tl = gsap.timeline();
+  const timeline = gsap.timeline();
 
-  tl.fromTo(
-    "#introLogo",
-    {
-      opacity: 0,
-      scale: .6,
-      rotationX: 40
-    },
-    {
-      opacity: 1,
-      scale: 1,
-      rotationX: 0,
-      duration: 1,
-      ease: "power3.out"
-    }
-  );
-
-  lines.forEach((line, i) => {
-    tl.add(() => {
-      if (boot) {
-        boot.textContent += (i ? "\n" : "") + line;
+  if (logo) {
+    timeline.fromTo(
+      logo,
+      {
+        opacity: 0,
+        scale: 0.6,
+        rotationX: 40
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        rotationX: 0,
+        duration: 1,
+        ease: "power3.out"
       }
-    }, i * .55 + .3);
+    );
+  }
+
+  lines.forEach((line, index) => {
+    timeline.add(() => {
+      if (boot) {
+        boot.textContent += (index ? "\n" : "") + line;
+      }
+    }, index * 0.55 + 0.3);
   });
 
-  tl.fromTo(
-    welcome,
-    {
-      opacity: 0,
-      scale: .9
-    },
-    {
-      opacity: 1,
-      scale: 1,
-      duration: .6,
-      onStart: () => welcome.classList.add("on")
-    },
-    2.6
-  );
+  if (welcome) {
+    timeline.fromTo(
+      welcome,
+      {
+        opacity: 0,
+        scale: 0.9
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 0.6,
+        onStart: () => welcome.classList.add("on")
+      },
+      2.6
+    );
+  }
 
-  tl.add(() => $("#enterBtn").focus(), 3.2);
+  timeline.add(() => enterButton?.focus(), 3.2);
 }
 
 
@@ -665,30 +872,37 @@ let started = false;
 
 function startSite() {
   if (started) return;
+
   started = true;
 
   const canvas = $("#heroCanvas");
-  const hero = canvas && DX.makeScene(canvas, "hero");
+
+  let hero = null;
+
+  if (canvas && typeof DX.makeScene === "function") {
+    hero = DX.makeScene(canvas, "hero");
+  }
 
   if (hero) {
-    hero.start();
+    hero.start?.();
   } else if (canvas) {
     canvas.hidden = true;
   }
 
   try {
-    DX.initAnimations();
-  } catch (e) {
-    console.error("initAnimations", e);
+    DX.initAnimations?.();
+  } catch (error) {
+    console.error("initAnimations:", error);
   }
 
-  // Hero particles drift with the scroll
   if (hero && window.gsap && window.ScrollTrigger) {
     ScrollTrigger.create({
       trigger: "#home",
       start: "top top",
       end: "bottom top",
-      onUpdate: s => hero.setScroll(s.progress)
+      onUpdate: progress => {
+        hero.setScroll?.(progress.progress);
+      }
     });
   }
 }
@@ -699,35 +913,36 @@ function startSite() {
 // ============================================================
 
 function init() {
-  const g = f => {
+  const getGlobal = name => {
     try {
-      return f();
+      return window[name];
     } catch {
       return undefined;
     }
   };
 
   DX.data = {
-    CONFIG: g(() => CONFIG),
-    SKILLS: g(() => SKILLS),
-    PROJECTS: g(() => PROJECTS),
-    JOURNEY: g(() => JOURNEY),
-    CERTS: g(() => CERTS),
-    WRITEUPS: g(() => WRITEUPS)
+    CONFIG: getGlobal("CONFIG"),
+    SKILLS: getGlobal("SKILLS"),
+    PROJECTS: getGlobal("PROJECTS"),
+    JOURNEY: getGlobal("JOURNEY"),
+    CERTS: getGlobal("CERTS"),
+    WRITEUPS: getGlobal("WRITEUPS")
   };
 
-  // One failing step must never block the others
-  [
+  const steps = [
     renderStatic,
     renderProjects,
     renderWriteups,
     renderCerts,
     setupModal
-  ].forEach(step => {
+  ];
+
+  steps.forEach(step => {
     try {
       step();
-    } catch (e) {
-      console.error(step.name, e);
+    } catch (error) {
+      console.error("DREXON:", step.name, error);
     }
   });
 
@@ -735,20 +950,25 @@ function init() {
     "initTerminal",
     "initNav",
     "initContact"
-  ].forEach(n => {
+  ].forEach(name => {
     try {
-      if (DX[n]) DX[n]();
-    } catch (e) {
-      console.error(n, e);
+      if (typeof DX[name] === "function") {
+        DX[name]();
+      }
+    } catch (error) {
+      console.error("DREXON:", name, error);
     }
   });
 
-  try {
-    lucide.createIcons();
-  } catch {}
+  window.lucide?.createIcons();
 
   runIntro();
 }
+
+
+// ============================================================
+// DOM READY
+// ============================================================
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", init);

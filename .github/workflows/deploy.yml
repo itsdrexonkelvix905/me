@@ -1,5 +1,5 @@
 
-name: DREXON Website Auto Deploy
+name: Deploy DREXON Website
 
 on:
   push:
@@ -9,15 +9,14 @@ on:
 
 jobs:
   deploy:
-    name: Deploy to InfinityFree
+    name: Upload Website to InfinityFree
     runs-on: ubuntu-latest
-    timeout-minutes: 15
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Deploy website using FTP
+      - name: Deploy Website
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -26,6 +25,6 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: /htdocs/
           timeout: 120000
-          log-level: standard
+          log-level: verbose

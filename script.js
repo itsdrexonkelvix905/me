@@ -1,4 +1,3 @@
-
 // ============================================================
 // DREXON PORTFOLIO — MAIN SCRIPT
 // Derek Johnson Elvis | DREXON
@@ -454,10 +453,12 @@ function renderWriteups() {
 
     if (!firstRender && window.gsap && !DX.reduced()) {
       gsap.from(`${"#wsGrid"} .card`, {
-        y: 16,
+        y: 22,
+        scale: 0.97,
         opacity: 0,
-        stagger: 0.05,
-        duration: 0.4,
+        stagger: 0.06,
+        duration: 0.5,
+        ease: "power3.out",
         clearProps: "opacity,transform"
       });
     }
@@ -754,6 +755,10 @@ function runIntro() {
         scene.destroy?.();
       }
 
+      if (window.gsap && logo) {
+        gsap.killTweensOf(logo);
+      }
+
       intro.remove();
     };
 
@@ -761,7 +766,9 @@ function runIntro() {
       gsap.to(intro, {
         opacity: 0,
         scale: 1.08,
+        filter: "blur(8px)",
         duration: 0.7,
+        ease: "power2.in",
         onComplete: end
       });
     } else {
@@ -823,16 +830,29 @@ function runIntro() {
       {
         opacity: 0,
         scale: 0.6,
-        rotationX: 40
+        rotationX: 40,
+        filter: "blur(14px)"
       },
       {
         opacity: 1,
         scale: 1,
         rotationX: 0,
+        filter: "blur(0px)",
         duration: 1,
         ease: "power3.out"
       }
     );
+
+    // soft pulsing glow behind the logo while the intro runs
+    timeline.add(() => {
+      gsap.to(logo, {
+        textShadow: "0 0 26px rgba(34,211,238,.55)",
+        duration: 1.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }, 1);
   }
 
   lines.forEach((line, index) => {
@@ -844,16 +864,22 @@ function runIntro() {
   });
 
   if (welcome) {
+    // GSAP drives the transform here, so switch off the CSS transition
+    welcome.style.transition = "none";
+
     timeline.fromTo(
       welcome,
       {
         opacity: 0,
-        scale: 0.9
+        y: 20,
+        scale: 0.94
       },
       {
         opacity: 1,
+        y: 0,
         scale: 1,
-        duration: 0.6,
+        duration: 0.7,
+        ease: "power3.out",
         onStart: () => welcome.classList.add("on")
       },
       2.6
@@ -893,6 +919,34 @@ function startSite() {
     DX.initAnimations?.();
   } catch (error) {
     console.error("initAnimations:", error);
+  }
+
+  // hero content rises in one by one
+  try {
+    if (window.gsap && !DX.reduced()) {
+      gsap.from(
+        [
+          "#heroKicker",
+          "#heroTitle",
+          ".hero .headline",
+          ".hero .lead",
+          ".hero .actions",
+          ".hero .socials",
+          ".hero-side"
+        ],
+        {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          delay: 0.15,
+          ease: "power3.out",
+          clearProps: "opacity,transform"
+        }
+      );
+    }
+  } catch (error) {
+    console.error("hero reveal:", error);
   }
 
   if (hero && window.gsap && window.ScrollTrigger) {

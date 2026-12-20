@@ -12,8 +12,9 @@ DX.makeScene = function (canvas, mode) {
 
   const isIntro = mode === "intro";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const P = 0x8B3DFF, B = 0x3B82F6;
-  const cP = new THREE.Color(P), cB = new THREE.Color(B), cSoft = new THREE.Color(0xaaaaee);
+  // palette: cyan (P) + green (B), with a small amount of violet (V) for depth
+  const P = 0x22D3EE, B = 0x34D399, V = 0x8B5CF6;
+  const cP = new THREE.Color(P), cB = new THREE.Color(B), cV = new THREE.Color(V), cSoft = new THREE.Color(0xa5f3fc);
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   const scene = new THREE.Scene();
@@ -43,6 +44,7 @@ DX.makeScene = function (canvas, mode) {
     pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
     pos[i * 3 + 2] = r * Math.cos(ph);
     tmp.copy(cB).lerp(cP, Math.random()).lerp(cSoft, .3);
+    if (Math.random() < .12) tmp.lerp(cV, .6);              // a few violet specks
     col.set([tmp.r, tmp.g, tmp.b], i * 3);
   }
   const pg = new THREE.BufferGeometry();
@@ -56,24 +58,24 @@ DX.makeScene = function (canvas, mode) {
 
   /* ---------- Mode specific objects ---------- */
   const spinners = [];   // { mesh, sx, sy, sz }
-  let grid = null, core = null;
+  let grid = null, core = null, ring2 = null;
 
   if (isIntro) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(2.4, .02, 8, 120), new THREE.MeshBasicMaterial({ color: P }));
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.1, .012, 8, 120), new THREE.MeshBasicMaterial({ color: B, transparent: true, opacity: .6 }));
+    ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.1, .012, 8, 120), new THREE.MeshBasicMaterial({ color: B, transparent: true, opacity: .6 }));
     ring2.rotation.x = 1.2;
     core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1), new THREE.MeshBasicMaterial({ color: B, wireframe: true, transparent: true, opacity: .25 }));
     scene.add(ring, ring2, core);
     spinners.push({ mesh: ring, sx: 0, sy: 0, sz: .25 }, { mesh: ring2, sx: 0, sy: .4, sz: 0 }, { mesh: core, sx: -.2, sy: .3, sz: 0 });
   } else {
-    grid = new THREE.GridHelper(40, 40, P, 0x1b1d2e);
+    grid = new THREE.GridHelper(40, 40, P, 0x12303a);
     grid.position.y = -4;
     grid.material.transparent = true; grid.material.opacity = .7;
     scene.add(grid);
     for (let i = 0; i < 6; i++) {
       const m = new THREE.Mesh(
         i % 2 ? new THREE.OctahedronGeometry(.6) : new THREE.IcosahedronGeometry(.6),
-        new THREE.MeshBasicMaterial({ color: i % 3 ? P : B, wireframe: true, transparent: true, opacity: .45 })
+        new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? B : (i % 3 === 1 ? P : V), wireframe: true, transparent: true, opacity: .45 })
       );
       // keep the centre clear so hero text stays readable
       const side = Math.random() < .5 ? -1 : 1;
@@ -103,11 +105,13 @@ DX.makeScene = function (canvas, mode) {
     const k = 1 - Math.exp(-dt * 2.5);                       // frame-rate independent smoothing
     points.rotation.y = time * .03 + scrollP * .6;
     points.rotation.x = scrollP * .5;
+    points.material.opacity = .72 + Math.sin(time * .9) * .08; // particles gently breathe
     for (const s of spinners) {
       s.mesh.rotation.x += s.sx * dt; s.mesh.rotation.y += s.sy * dt; s.mesh.rotation.z += s.sz * dt;
       if (s.float) s.mesh.position.y = s.mesh.userData.y0 + Math.sin(time * .6 + s.mesh.userData.ph) * .3;
     }
     if (core) core.scale.setScalar(1 + Math.sin(time * 1.5) * .04);
+    if (ring2) ring2.material.opacity = .5 + Math.sin(time * 1.2) * .15; // outer ring pulses
     if (grid) grid.position.z = (time * .8) % 1;              // endless forward motion
     cam.position.x += (mx * 1.6 - cam.position.x) * k;
     cam.position.y += (-my * 1.0 - cam.position.y) * k;

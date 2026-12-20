@@ -9,10 +9,11 @@ on:
 
 jobs:
   deploy:
+    name: Deploy Website
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Deploy to InfinityFree
@@ -23,9 +24,10 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          server-dir: /htdocs/
+          server-dir: /drexon.ct.ws/htdocs/
           local-dir: ./
           exclude: |
             **/.git*
             **/.git*/**
             **/.github/**
+            **/README.md

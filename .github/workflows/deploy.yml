@@ -1,22 +1,23 @@
 
-name: Deploy to InfinityFree
+name: DREXON Website Auto Deploy
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 jobs:
   deploy:
-    name: Deploy Website
+    name: Deploy Full Website
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Deploy to InfinityFree
+      - name: Deploy Website to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_HOST }}
@@ -26,8 +27,10 @@ jobs:
           port: 21
           server-dir: /drexon.ct.ws/htdocs/
           local-dir: ./
+          dangerous-clean-slate: true
           exclude: |
             **/.git*
             **/.git*/**
             **/.github/**
             **/README.md
+            **/.DS_Store

@@ -10,18 +10,18 @@ window.PROJECTS = [
     github: "",
     demo: "",
     desc: "A cybersecurity training platform concept focused on hands-on labs, challenges, community learning and AI-assisted study."
-  },
+  },*/
   {
     name: "CCD_HACKBOX",
     cat: "Security lab",
     status: "IN_PROGRESS",
     tech: ["Linux", "Virtual machine", "Privilege escalation"],
-    image: "assets/projects/ccdhackbox.jpeg",
+    image: "assets/certificates/badges/Cyberpunk Hacker Box Logo.png",
     fit: "contain",
     github: "",
     demo: "",
     desc: "A deliberately vulnerable Linux virtual machine built for practising privilege escalation and core security skills."
-  },
+  }/*
   {
     name: "DREXON Portfolio",
     cat: "Website",

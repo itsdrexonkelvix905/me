@@ -5,19 +5,17 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
   deploy:
-    name: Deploy to InfinityFree
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Upload website using FTP
+      - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -26,7 +24,8 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /htdocs/
+          server-dir: htdocs/
+          log-level: verbose
           exclude: |
             **/.git*
             **/.github/**

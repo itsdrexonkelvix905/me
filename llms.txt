@@ -1,0 +1,29 @@
+# DREXON
+
+> DREXON is the professional portfolio of Derek Johnson Elvis.
+
+Website: https://drexon.ct.ws/
+
+## About
+DREXON is a Computer Engineering student focused on cybersecurity,
+penetration testing, software development, and AI engineering.
+
+## Areas of Focus
+- Cybersecurity
+- Web Security
+- Penetration Testing
+- Vulnerability Assessment
+- Software Development
+- AI Engineering
+- AI Automation
+
+## Projects
+- H4CKSEC
+- CCD_HACKBOX
+- DREXON Portfolio
+
+## Location
+Dar es Salaam, Tanzania
+
+## Profiles
+- GitHub: https://github.com/itsdrexonkelvix905

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DEPLOY-TEST-2026 -->
+
   <!-- PRIMARY SEO -->
   <title>DREXON | Derek Johnson Elvis – Computer Engineering & Cybersecurity Portfolio</title>
 
@@ -15,13 +15,13 @@
   <meta name="author" content="Derek Johnson Elvis">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- GOOGLE SEARCH CONSOLE -->
   <meta
     name="google-site-verification"
-    content="GZaDgSepciji-gl2s5qs4PG6dJ2pGs5pV6SQNk3IRiA"
+    content="qcenPjQ0PECDKbEORBOauFwE72Yi_dIPTFvmmf_OWpE"
   >
 
   <!-- CANONICAL -->
@@ -32,10 +32,7 @@
 
   <!-- OPEN GRAPH -->
   <meta property="og:site_name" content="DREXON">
-  <meta
-    property="og:title"
-    content="DREXON | Derek Johnson Elvis"
-  >
+  <meta property="og:title" content="DREXON | Derek Johnson Elvis">
   <meta
     property="og:description"
     content="Computer Engineering Student | Cybersecurity. Explore my technical projects, practical labs and development journey."
@@ -45,7 +42,7 @@
     property="og:url"
     content="https://drexon.drexonkelvix.workers.dev/"
   >
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="en_TZ">
   <meta
     property="og:image"
     content="https://drexon.drexonkelvix.workers.dev/assets/images/backgrounds/og.jpg"
@@ -57,10 +54,7 @@
 
   <!-- TWITTER / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta
-    name="twitter:title"
-    content="DREXON | Derek Johnson Elvis"
-  >
+  <meta name="twitter:title" content="DREXON | Derek Johnson Elvis">
   <meta
     name="twitter:description"
     content="Computer Engineering Student | Cybersecurity. Projects, practical labs and technology."
@@ -70,18 +64,26 @@
     content="https://drexon.drexonkelvix.workers.dev/assets/images/backgrounds/og.jpg"
   >
 
-  <!-- STRUCTURED DATA -->
+  <!-- STRUCTURED DATA: PERSON / GEO CONTEXT -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Derek Johnson Elvis",
-    "alternateName": "DREXON",
+    "alternateName": [
+      "DREXON",
+      "DREXON CYBER X"
+    ],
     "url": "https://drexon.drexonkelvix.workers.dev/",
     "image": "https://drexon.drexonkelvix.workers.dev/assets/profile/profile.png",
     "description": "Computer Engineering student at Dar es Salaam Institute of Technology interested in cybersecurity, offensive security, AI, automation and software development.",
     "jobTitle": "Computer Engineering Student",
     "email": "drexonkelvix@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dar es Salaam",
+      "addressCountry": "TZ"
+    },
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Dar es Salaam Institute of Technology"
@@ -114,19 +116,37 @@
 
   <!-- FAVICON -->
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- PERFORMANCE -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/profile/portrait.webp" imagesrcset="assets/profile/portrait-720.webp 720w, assets/profile/portrait.webp 1254w" imagesizes="(max-width: 900px) 100vw, 55vw">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="assets/profile/portrait.webp"
+    imagesrcset="assets/profile/portrait-720.webp 720w, assets/profile/portrait.webp 1254w"
+    imagesizes="(max-width: 900px) 100vw, 55vw"
+  >
+
+  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="css/enhance.css">
 </head>
 
 <body>
+
   <a class="skip" href="#about">Skip to content</a>
 
+  <!-- NAVIGATION -->
   <header id="nav">
     <a href="#home" class="brand" aria-label="DREXON home">DREXON</a>
+
     <nav id="menu" aria-label="Main">
       <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
@@ -135,208 +155,614 @@
       <a href="#ai">AI</a>
       <a href="#contact">CONTACT</a>
     </nav>
+
     <a class="hire" href="#contact">HIRE ME</a>
-    <button id="themeBtn" class="icb" type="button" popovertarget="themes" aria-label="Choose theme"><i data-lucide="palette" aria-hidden="true"></i><span>Theme</span></button>
+
+    <button
+      id="themeBtn"
+      class="icb"
+      type="button"
+      popovertarget="themes"
+      aria-label="Choose theme"
+    >
+      <i data-lucide="palette" aria-hidden="true"></i>
+      <span>Theme</span>
+    </button>
+
     <div id="themes" popover role="group" aria-label="Theme"></div>
-    <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+
+    <button
+      id="burger"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
   </header>
 
   <main>
+
+    <!-- HOME -->
     <section id="home" class="hero" aria-labelledby="heroTitle">
+
       <div class="wordmark" aria-hidden="true">DREXON</div>
+
       <div class="portrait">
-        <img src="assets/profile/portrait.webp" srcset="assets/profile/portrait-720.webp 720w, assets/profile/portrait.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="1254" alt="Derek Johnson Elvis (DREXON) in a black and red hoodie and mask" fetchpriority="high">
+        <img
+          src="assets/profile/portrait.webp"
+          srcset="assets/profile/portrait-720.webp 720w, assets/profile/portrait.webp 1254w"
+          sizes="(max-width: 900px) 100vw, 55vw"
+          width="1254"
+          height="1254"
+          alt="Derek Johnson Elvis (DREXON) in a black and red hoodie and mask"
+          fetchpriority="high"
+        >
       </div>
+
       <div class="hero-copy">
-        <p id="roles"><span>Red Team</span><span>Blue Team</span><span>Software Developer &amp; Engineer</span></p>
-        <h1 id="heroTitle"><span>Building.</span> <span>Breaking.</span> <span>Securing.</span></h1>
-        <p>I’m a Computer Engineering student working across cybersecurity, software development and AI&nbsp;automation.</p>
-        <a class="cta" href="#contact">Let’s work together <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-      <a class="corner bottom meta" href="#about">Scroll <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+        <p id="roles">
+          <span>Red Team</span>
+          <span>Blue Team</span>
+          <span>Software Developer &amp; Engineer</span>
+        </p>
+
+        <h1 id="heroTitle">
+          <span>Building.</span>
+          <span>Breaking.</span>
+          <span>Securing.</span>
+        </h1>
+
+        <p>
+          I’m a Computer Engineering student working across cybersecurity,
+          software development and AI&nbsp;automation.
+        </p>
+
+        <a class="cta" href="#contact">
+          Let’s work together
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <a class="corner bottom meta" href="#about">
+        Scroll
+        <i data-lucide="arrow-down" aria-hidden="true"></i>
+      </a>
+
     </section>
 
+    <!-- ABOUT -->
     <section id="about" class="section" aria-labelledby="about-title">
       <div class="wrap">
+
         <header class="head reveal">
-          <h2 id="about-title"><span class="no">01 //</span> About</h2>
+          <h2 id="about-title">
+            <span class="no">01 //</span> About
+          </h2>
           <p class="sub">Curious by&nbsp;default.</p>
           <p>Background, education and the community I help lead.</p>
         </header>
+
         <div class="about">
+
           <div class="reveal">
-            <p class="lede">I’m Derek Johnson Elvis, a Computer Engineering student in Dar es Salaam who learns security by building things and safely breaking them.</p>
-            <p class="body">My main direction is cybersecurity: web security, penetration testing and vulnerability assessment. Alongside it I write software and explore AI and automation. My aim is to keep learning, document what I find and share it responsibly.</p>
+
+            <p class="lede">
+              I’m Derek Johnson Elvis, a Computer Engineering student in
+              Dar es Salaam who learns security by building things and
+              safely breaking them.
+            </p>
+
+            <p class="body">
+              My main direction is cybersecurity: web security,
+              penetration testing and vulnerability assessment.
+              Alongside it I write software and explore AI and automation.
+              My aim is to keep learning, document what I find and share
+              it responsibly.
+            </p>
+
             <dl class="facts">
-              <div><dt>Institution</dt><dd>Dar es Salaam Institute of Technology (DIT)</dd></div>
-              <div><dt>Programme</dt><dd>Computer Engineering (BENG25COE)</dd></div>
-              <div><dt>Department</dt><dd>Computer Studies</dd></div>
-              <div><dt>Interests</dt><dd>Offensive security, software, AI, technology ventures</dd></div>
+              <div>
+                <dt>Institution</dt>
+                <dd>Dar es Salaam Institute of Technology (DIT)</dd>
+              </div>
+
+              <div>
+                <dt>Programme</dt>
+                <dd>Computer Engineering (BENG25COE)</dd>
+              </div>
+
+              <div>
+                <dt>Department</dt>
+                <dd>Computer Studies</dd>
+              </div>
+
+              <div>
+                <dt>Interests</dt>
+                <dd>Offensive security, software, AI, technology ventures</dd>
+              </div>
             </dl>
+
             <div class="club">
               <p class="meta">Leadership</p>
               <h3>Cyber Club DIT</h3>
-              <p class="muted">Mentoring, teamwork, ethical security learning, offensive security training and community knowledge sharing.</p>
+              <p class="muted">
+                Mentoring, teamwork, ethical security learning,
+                offensive security training and community knowledge sharing.
+              </p>
             </div>
+
           </div>
+
           <div class="reveal">
-            <blockquote class="motto">Learn. Build. Test. Document. Improve.</blockquote>
-            <dl class="path"><dt>Focus</dt><dd>Cybersecurity and penetration testing, software development, AI engineering and automation.</dd><dt>Where I’m heading</dt><dd>Offensive security and red teaming, and building technology ventures.</dd></dl>
+
+            <blockquote class="motto">
+              Learn. Build. Test. Document. Improve.
+            </blockquote>
+
+            <dl class="path">
+              <dt>Focus</dt>
+              <dd>
+                Cybersecurity and penetration testing, software development,
+                AI engineering and automation.
+              </dd>
+
+              <dt>Where I’m heading</dt>
+              <dd>
+                Offensive security and red teaming, and building
+                technology ventures.
+              </dd>
+            </dl>
+
             <div class="numbers">
-              <a href="#certs"><strong data-count="certs">3</strong><span>Certificates</span></a>
-              <a href="#projects"><strong data-count="projects">3</strong><span>Projects</span></a>
-              <a href="#labs"><strong data-count="labs">6</strong><span>Lab areas</span></a>
+              <a href="#certs">
+                <strong data-count="certs">3</strong>
+                <span>Certificates</span>
+              </a>
+
+              <a href="#projects">
+                <strong data-count="projects">3</strong>
+                <span>Projects</span>
+              </a>
+
+              <a href="#labs">
+                <strong data-count="labs">6</strong>
+                <span>Lab areas</span>
+              </a>
             </div>
+
           </div>
         </div>
       </div>
     </section>
 
-    <section id="expertise" class="section alt" data-nav="about" aria-labelledby="expertise-title">
+    <!-- EXPERTISE -->
+    <section
+      id="expertise"
+      class="section alt"
+      data-nav="about"
+      aria-labelledby="expertise-title"
+    >
       <div class="wrap">
+
         <header class="head reveal">
           <h2 id="expertise-title">What I can do for&nbsp;you.</h2>
-          <p>Three areas, with my current level shown honestly beside each skill.</p>
+          <p>
+            Three areas, with my current level shown honestly beside each skill.
+          </p>
         </header>
+
         <article class="area reveal">
           <p class="meta">01</p>
-          <div><h3>Cybersecurity &amp; Penetration Testing</h3><p>Finding weaknesses before someone else does, only on systems I have permission to test.</p><ul class="services"><li>Basic web application security checks</li><li>Vulnerability assessment with a written report</li><li>Security awareness sessions</li></ul></div>
-          <ul class="levels" data-skills="security" aria-label="Skills and current level"></ul>
+
+          <div>
+            <h3>Cybersecurity &amp; Penetration Testing</h3>
+            <p>
+              Finding weaknesses before someone else does,
+              only on systems I have permission to test.
+            </p>
+
+            <ul class="services">
+              <li>Basic web application security checks</li>
+              <li>Vulnerability assessment with a written report</li>
+              <li>Security awareness sessions</li>
+            </ul>
+          </div>
+
+          <ul
+            class="levels"
+            data-skills="security"
+            aria-label="Skills and current level"
+          ></ul>
         </article>
+
         <article class="area reveal">
           <p class="meta">02</p>
-          <div><h3>Software Development</h3><p>Building practical tools and websites with clean, maintainable code.</p><ul class="services"><li>Portfolio and business websites</li><li>Small web applications</li><li>Scripts and utilities in Python</li></ul></div>
-          <ul class="levels" data-skills="software" aria-label="Skills and current level"></ul>
+
+          <div>
+            <h3>Software Development</h3>
+            <p>
+              Building practical tools and websites with clean,
+              maintainable code.
+            </p>
+
+            <ul class="services">
+              <li>Portfolio and business websites</li>
+              <li>Small web applications</li>
+              <li>Scripts and utilities in Python</li>
+            </ul>
+          </div>
+
+          <ul
+            class="levels"
+            data-skills="software"
+            aria-label="Skills and current level"
+          ></ul>
         </article>
+
         <article class="area reveal">
           <p class="meta">03</p>
-          <div><h3>AI Engineering &amp; Automation</h3><p>Connecting models, tools and workflows so repetitive work runs itself.</p><ul class="services"><li>Workflow automation with n8n</li><li>AI assistant and agent prototypes</li><li>Connecting apps through APIs</li></ul></div>
-          <ul class="levels" data-skills="ai" aria-label="Skills and current level"></ul>
+
+          <div>
+            <h3>AI Engineering &amp; Automation</h3>
+            <p>
+              Connecting models, tools and workflows so repetitive work
+              runs itself.
+            </p>
+
+            <ul class="services">
+              <li>Workflow automation with n8n</li>
+              <li>AI assistant and agent prototypes</li>
+              <li>Connecting apps through APIs</li>
+            </ul>
+          </div>
+
+          <ul
+            class="levels"
+            data-skills="ai"
+            aria-label="Skills and current level"
+          ></ul>
         </article>
 
       </div>
     </section>
 
-    <section id="journey" class="section" data-nav="about" aria-labelledby="journey-title">
+    <!-- JOURNEY -->
+    <section
+      id="journey"
+      class="section"
+      data-nav="about"
+      aria-labelledby="journey-title"
+    >
       <div class="wrap">
+
         <header class="head reveal">
           <h2 id="journey-title">The road so&nbsp;far.</h2>
           <p>Learning, leadership, certifications and what comes next.</p>
         </header>
+
         <ol class="timeline" id="timeline"></ol>
+
       </div>
     </section>
 
+    <!-- CERTIFICATES -->
     <section id="certs" class="section alt" aria-labelledby="certs-title">
       <div class="wrap">
+
         <header class="head reveal">
-          <h2 id="certs-title"><span class="no">02 //</span> Certs</h2>
+          <h2 id="certs-title">
+            <span class="no">02 //</span> Certs
+          </h2>
+
           <p class="sub">Proof of&nbsp;work.</p>
-          <p>Select a certificate to view it full size. Dates and IDs match the documents.</p>
+
+          <p>
+            Select a certificate to view it full size.
+            Dates and IDs match the documents.
+          </p>
         </header>
+
         <div class="certs" id="certGrid"></div>
+
       </div>
     </section>
 
+    <!-- LABS -->
     <section id="labs" class="section" aria-labelledby="labs-title">
       <div class="wrap">
+
         <header class="head reveal">
-          <h2 id="labs-title"><span class="no">03 //</span> Labs</h2>
+          <h2 id="labs-title">
+            <span class="no">03 //</span> Labs
+          </h2>
+
           <p class="sub">Practice, not&nbsp;theory.</p>
-          <p>Where I get hands-on with security. Open a lab for details.</p>
+
+          <p>
+            Where I get hands-on with security. Open a lab for details.
+          </p>
         </header>
+
         <div id="labList"></div>
-        <div id="writeups" hidden><h3>Write-ups</h3><ul id="writeupList"></ul></div>
+
+        <div id="writeups" hidden>
+          <h3>Write-ups</h3>
+          <ul id="writeupList"></ul>
+        </div>
+
       </div>
     </section>
 
-    <section id="projects" class="section alt" data-nav="labs" aria-labelledby="projects-title">
+    <!-- PROJECTS -->
+    <section
+      id="projects"
+      class="section alt"
+      data-nav="labs"
+      aria-labelledby="projects-title"
+    >
       <div class="wrap">
+
         <header class="head reveal">
-          <h2 id="projects-title"><span class="no">04 //</span> Projects</h2>
+          <h2 id="projects-title">
+            <span class="no">04 //</span> Projects
+          </h2>
+
           <p class="sub">Things I’m&nbsp;building.</p>
+
           <p>Current work, labelled by how far along it is.</p>
         </header>
+
         <div id="projectList"></div>
+
       </div>
     </section>
 
+    <!-- AI AND AUTOMATION -->
     <section id="ai" class="section" aria-labelledby="ai-title">
       <div class="wrap">
+
         <header class="head reveal">
-          <h2 id="ai-title"><span class="no">05 //</span> AI &amp; Automation</h2>
+          <h2 id="ai-title">
+            <span class="no">05 //</span> AI &amp; Automation
+          </h2>
+
           <p class="sub">Systems that do the busy&nbsp;work.</p>
+
           <p>What I am exploring and practising in applied AI.</p>
         </header>
+
         <div class="ai">
-          <article class="reveal"><i data-lucide="bot" aria-hidden="true"></i><h3>AI agents</h3><p>How agents plan, use tools and complete multi-step tasks, and where they need a human in the loop.</p></article>
-          <article class="reveal"><i data-lucide="workflow" aria-hidden="true"></i><h3>Workflow automation</h3><p>Using n8n to join services together with clear triggers, steps and error handling.</p></article>
-          <article class="reveal"><i data-lucide="brain-circuit" aria-hidden="true"></i><h3>Intelligent systems</h3><p>Systems that take in information, make a decision and act on it, including how they can be attacked.</p></article>
-          <article class="reveal"><i data-lucide="app-window" aria-hidden="true"></i><h3>AI-powered applications</h3><p>Putting language models inside useful software, such as AI-assisted learning in the H4CKSEC concept.</p></article>
+
+          <article class="reveal">
+            <i data-lucide="bot" aria-hidden="true"></i>
+            <h3>AI agents</h3>
+            <p>
+              How agents plan, use tools and complete multi-step tasks,
+              and where they need a human in the loop.
+            </p>
+          </article>
+
+          <article class="reveal">
+            <i data-lucide="workflow" aria-hidden="true"></i>
+            <h3>Workflow automation</h3>
+            <p>
+              Using n8n to join services together with clear triggers,
+              steps and error handling.
+            </p>
+          </article>
+
+          <article class="reveal">
+            <i data-lucide="brain-circuit" aria-hidden="true"></i>
+            <h3>Intelligent systems</h3>
+            <p>
+              Systems that take in information, make a decision and act
+              on it, including how they can be attacked.
+            </p>
+          </article>
+
+          <article class="reveal">
+            <i data-lucide="app-window" aria-hidden="true"></i>
+            <h3>AI-powered applications</h3>
+            <p>
+              Putting language models inside useful software,
+              such as AI-assisted learning in the H4CKSEC concept.
+            </p>
+          </article>
+
         </div>
-        <ol class="flow meta reveal" aria-label="How I think about an automation"><li>Trigger</li><li>Context</li><li>Model or agent</li><li>Action</li><li>Human review</li></ol>
+
+        <ol class="flow meta reveal" aria-label="How I think about an automation">
+          <li>Trigger</li>
+          <li>Context</li>
+          <li>Model or agent</li>
+          <li>Action</li>
+          <li>Human review</li>
+        </ol>
+
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact" class="section alt" aria-labelledby="contact-title">
       <div class="wrap">
+
         <header class="head reveal">
-          <h2 id="contact-title"><span class="no">06 //</span> Contact</h2>
+          <h2 id="contact-title">
+            <span class="no">06 //</span> Contact
+          </h2>
+
           <p class="sub">Let’s build something secure.</p>
-          <p>Tell me about your project, internship or collaboration.</p>
+
+          <p>
+            Tell me about your project, internship or collaboration.
+          </p>
         </header>
+
         <div class="contact">
+
           <form id="form" novalidate class="reveal">
+
             <div class="field">
               <label for="f-name">Your name</label>
-              <input id="f-name" name="name" required maxlength="100" autocomplete="name" aria-describedby="err-name">
-              <small class="err" id="err-name" data-for="name" aria-live="polite"></small>
+
+              <input
+                id="f-name"
+                name="name"
+                required
+                maxlength="100"
+                autocomplete="name"
+                aria-describedby="err-name"
+              >
+
+              <small
+                class="err"
+                id="err-name"
+                data-for="name"
+                aria-live="polite"
+              ></small>
             </div>
+
             <div class="field">
               <label for="f-email">Your email</label>
-              <input id="f-email" name="email" type="email" required maxlength="150" autocomplete="email" aria-describedby="err-email">
-              <small class="err" id="err-email" data-for="email" aria-live="polite"></small>
+
+              <input
+                id="f-email"
+                name="email"
+                type="email"
+                required
+                maxlength="150"
+                autocomplete="email"
+                aria-describedby="err-email"
+              >
+
+              <small
+                class="err"
+                id="err-email"
+                data-for="email"
+                aria-live="polite"
+              ></small>
             </div>
+
             <div class="field full">
               <label for="f-subject">Subject</label>
-              <input id="f-subject" name="subject" required maxlength="150" aria-describedby="err-subject">
-              <small class="err" id="err-subject" data-for="subject" aria-live="polite"></small>
+
+              <input
+                id="f-subject"
+                name="subject"
+                required
+                maxlength="150"
+                aria-describedby="err-subject"
+              >
+
+              <small
+                class="err"
+                id="err-subject"
+                data-for="subject"
+                aria-live="polite"
+              ></small>
             </div>
+
             <div class="field full">
               <label for="f-message">What do you need?</label>
-              <textarea id="f-message" name="message" rows="4" required maxlength="4000" aria-describedby="err-message"></textarea>
-              <small class="err" id="err-message" data-for="message" aria-live="polite"></small>
+
+              <textarea
+                id="f-message"
+                name="message"
+                rows="4"
+                required
+                maxlength="4000"
+                aria-describedby="err-message"
+              ></textarea>
+
+              <small
+                class="err"
+                id="err-message"
+                data-for="message"
+                aria-live="polite"
+              ></small>
             </div>
-            <button class="cta" type="submit">Send your enquiry <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+
+            <button class="cta" type="submit">
+              Send your enquiry
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+
             <p id="formStatus" role="status"></p>
+
           </form>
+
           <div class="direct reveal">
             <dl>
-              <dt class="meta">Email</dt><dd><a class="email" href="mailto:drexonkelvix@gmail.com">drexonkelvix@gmail.com</a></dd>
-              <dt class="meta">Elsewhere</dt><dd><ul id="socials"></ul></dd>
-              <dd><a class="link" data-cv hidden download>Download my CV <i data-lucide="download" aria-hidden="true"></i></a></dd>
+
+              <dt class="meta">Email</dt>
+              <dd>
+                <a class="email" href="mailto:drexonkelvix@gmail.com">
+                  drexonkelvix@gmail.com
+                </a>
+              </dd>
+
+              <dt class="meta">Elsewhere</dt>
+              <dd>
+                <ul id="socials"></ul>
+              </dd>
+
+              <dd>
+                <a class="link" data-cv hidden download>
+                  Download my CV
+                  <i data-lucide="download" aria-hidden="true"></i>
+                </a>
+              </dd>
+
             </dl>
           </div>
+
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="meta">
-    <p>&copy; <span id="year">2026</span> Derek Johnson Elvis (DREXON)</p>
+    <p>
+      &copy; <span id="year">2026</span>
+      Derek Johnson Elvis (DREXON)
+    </p>
+
     <p>Computer Engineering Student | Cybersecurity</p>
+
     <a href="#home">Back to top</a>
   </footer>
 
+  <!-- DETAILS MODAL -->
   <dialog id="modal" aria-label="Details">
-    <button id="modalClose" type="button" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
+    <button
+      id="modalClose"
+      type="button"
+      aria-label="Close"
+    >
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+
     <div id="modalBody"></div>
   </dialog>
 
-  <noscript><p style="padding:2rem;text-align:center">Enable JavaScript to see certificates, labs and projects.</p></noscript>
+  <!-- JAVASCRIPT FALLBACK -->
+  <noscript>
+    <p style="padding:2rem;text-align:center">
+      Enable JavaScript to see certificates, labs and projects.
+    </p>
+  </noscript>
 
-  <script defer src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <!-- ICONS -->
+  <script
+    defer
+    src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"
+  ></script>
+
+  <!-- DATA FILES -->
   <script defer src="data/config.js"></script>
   <script defer src="data/skills.js"></script>
   <script defer src="data/journey.js"></script>
@@ -344,10 +770,13 @@
   <script defer src="data/labs.js"></script>
   <script defer src="data/writeups.js"></script>
   <script defer src="data/certificates.js"></script>
+
+  <!-- APPLICATION SCRIPTS -->
   <script defer src="js/navigation.js"></script>
   <script defer src="js/contact.js"></script>
   <script defer src="script.js"></script>
   <script defer src="js/brands.js"></script>
   <script defer src="js/enhance.js"></script>
+
 </body>
 </html>

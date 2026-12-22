@@ -1,19 +1,27 @@
 
-name: Deploy DREXON Portfolio
+name: Deploy DREXON Portfolio to InfinityFree
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 jobs:
   deploy:
+    name: Deploy Website
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Verify Website Files
+        run: |
+          echo "Checking website files..."
+          test -f index.html
+          echo "index.html found successfully"
 
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -24,9 +32,10 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: htdocs/
+          server-dir: /drexon.ct.ws/htdocs/
           log-level: verbose
           exclude: |
             **/.git*
+            **/.git*/**
             **/.github/**
             README.md

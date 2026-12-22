@@ -13,7 +13,7 @@
   >
 
   <meta name="author" content="Derek Johnson Elvis">
-  <meta name="theme-color" content="#08080D">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -119,6 +119,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/profile/portrait.webp" imagesrcset="assets/profile/portrait-720.webp 720w, assets/profile/portrait.webp 1254w" imagesizes="(max-width: 900px) 100vw, 55vw">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/enhance.css">
 </head>
 
 <body>
@@ -129,36 +130,37 @@
     <nav id="menu" aria-label="Main">
       <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
-      <a href="#ai">AI</a>
       <a href="#certs">CERTS</a>
       <a href="#labs">LABS</a>
+      <a href="#ai">AI</a>
       <a href="#contact">CONTACT</a>
     </nav>
     <a class="hire" href="#contact">HIRE ME</a>
+    <button id="themeBtn" class="icb" type="button" popovertarget="themes" aria-label="Choose theme"><i data-lucide="palette" aria-hidden="true"></i><span>Theme</span></button>
+    <div id="themes" popover role="group" aria-label="Theme"></div>
     <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i data-lucide="menu" aria-hidden="true"></i></button>
   </header>
 
   <main>
     <section id="home" class="hero" aria-labelledby="heroTitle">
       <div class="wordmark" aria-hidden="true">DREXON</div>
-      <p class="corner top meta">Dar es Salaam, TZ<br>6.81° S, 39.28° E</p>
       <div class="portrait">
         <img src="assets/profile/portrait.webp" srcset="assets/profile/portrait-720.webp 720w, assets/profile/portrait.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="1254" alt="Derek Johnson Elvis (DREXON) in a black and red hoodie and mask" fetchpriority="high">
       </div>
       <div class="hero-copy">
+        <p id="roles"><span>Red Team</span><span>Blue Team</span><span>Software Developer &amp; Engineer</span></p>
         <h1 id="heroTitle"><span>Building.</span> <span>Breaking.</span> <span>Securing.</span></h1>
         <p>I’m a Computer Engineering student working across cybersecurity, software development and AI&nbsp;automation.</p>
         <a class="cta" href="#contact">Let’s work together <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        <div class="status" data-status>Open to freelance work and internships</div>
-      </div>
+        </div>
       <a class="corner bottom meta" href="#about">Scroll <i data-lucide="arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">
       <div class="wrap">
         <header class="head reveal">
-          <p class="meta"><span>01 / About</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="about-title">Curious by&nbsp;default.</h2>
+          <h2 id="about-title"><span class="no">01 //</span> About</h2>
+          <p class="sub">Curious by&nbsp;default.</p>
           <p>Background, education and the community I help lead.</p>
         </header>
         <div class="about">
@@ -178,10 +180,8 @@
             </div>
           </div>
           <div class="reveal">
-            <div class="term" aria-hidden="true">
-              <div class="bar"><span>root@dr3x0n</span><span>bash</span></div>
-              <div id="termOut"></div>
-            </div>
+            <blockquote class="motto">Learn. Build. Test. Document. Improve.</blockquote>
+            <dl class="path"><dt>Focus</dt><dd>Cybersecurity and penetration testing, software development, AI engineering and automation.</dd><dt>Where I’m heading</dt><dd>Offensive security and red teaming, and building technology ventures.</dd></dl>
             <div class="numbers">
               <a href="#certs"><strong data-count="certs">3</strong><span>Certificates</span></a>
               <a href="#projects"><strong data-count="projects">3</strong><span>Projects</span></a>
@@ -195,7 +195,6 @@
     <section id="expertise" class="section alt" data-nav="about" aria-labelledby="expertise-title">
       <div class="wrap">
         <header class="head reveal">
-          <p class="meta"><span>02 / Expertise</span><span aria-hidden="true">DREXON</span></p>
           <h2 id="expertise-title">What I can do for&nbsp;you.</h2>
           <p>Three areas, with my current level shown honestly beside each skill.</p>
         </header>
@@ -218,11 +217,55 @@
       </div>
     </section>
 
+    <section id="journey" class="section" data-nav="about" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <h2 id="journey-title">The road so&nbsp;far.</h2>
+          <p>Learning, leadership, certifications and what comes next.</p>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section id="certs" class="section alt" aria-labelledby="certs-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <h2 id="certs-title"><span class="no">02 //</span> Certs</h2>
+          <p class="sub">Proof of&nbsp;work.</p>
+          <p>Select a certificate to view it full size. Dates and IDs match the documents.</p>
+        </header>
+        <div class="certs" id="certGrid"></div>
+      </div>
+    </section>
+
+    <section id="labs" class="section" aria-labelledby="labs-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <h2 id="labs-title"><span class="no">03 //</span> Labs</h2>
+          <p class="sub">Practice, not&nbsp;theory.</p>
+          <p>Where I get hands-on with security. Open a lab for details.</p>
+        </header>
+        <div id="labList"></div>
+        <div id="writeups" hidden><h3>Write-ups</h3><ul id="writeupList"></ul></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt" data-nav="labs" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <h2 id="projects-title"><span class="no">04 //</span> Projects</h2>
+          <p class="sub">Things I’m&nbsp;building.</p>
+          <p>Current work, labelled by how far along it is.</p>
+        </header>
+        <div id="projectList"></div>
+      </div>
+    </section>
+
     <section id="ai" class="section" aria-labelledby="ai-title">
       <div class="wrap">
         <header class="head reveal">
-          <p class="meta"><span>03 / AI &amp; Automation</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="ai-title">Systems that do the busy&nbsp;work.</h2>
+          <h2 id="ai-title"><span class="no">05 //</span> AI &amp; Automation</h2>
+          <p class="sub">Systems that do the busy&nbsp;work.</p>
           <p>What I am exploring and practising in applied AI.</p>
         </header>
         <div class="ai">
@@ -235,56 +278,11 @@
       </div>
     </section>
 
-    <section id="certs" class="section alt" aria-labelledby="certs-title">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="meta"><span>04 / Certifications</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="certs-title">Proof of&nbsp;work.</h2>
-          <p>Select a certificate to view it full size. Dates and IDs match the documents.</p>
-        </header>
-        <div class="certs" id="certGrid"></div>
-      </div>
-    </section>
-
-    <section id="labs" class="section" aria-labelledby="labs-title">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="meta"><span>05 / Labs</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="labs-title">Practice, not&nbsp;theory.</h2>
-          <p>Where I get hands-on with security. Open a lab for details.</p>
-        </header>
-        <div id="labList"></div>
-        <div id="writeups" hidden><h3>Write-ups</h3><ul id="writeupList"></ul></div>
-      </div>
-    </section>
-
-    <section id="projects" class="section alt" data-nav="labs" aria-labelledby="projects-title">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="meta"><span>06 / Projects</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="projects-title">Things I’m&nbsp;building.</h2>
-          <p>Current work, labelled by how far along it is.</p>
-        </header>
-        <div id="projectList"></div>
-      </div>
-    </section>
-
-    <section id="journey" class="section" data-nav="labs" aria-labelledby="journey-title">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="meta"><span>07 / Journey &amp; Leadership</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="journey-title">The road so&nbsp;far.</h2>
-          <p>Learning, leadership, certifications and what comes next.</p>
-        </header>
-        <ol class="timeline" id="timeline"></ol>
-      </div>
-    </section>
-
     <section id="contact" class="section alt" aria-labelledby="contact-title">
       <div class="wrap">
         <header class="head reveal">
-          <p class="meta"><span>08 / Contact</span><span aria-hidden="true">DREXON</span></p>
-          <h2 id="contact-title">Let’s build something secure.</h2>
+          <h2 id="contact-title"><span class="no">06 //</span> Contact</h2>
+          <p class="sub">Let’s build something secure.</p>
           <p>Tell me about your project, internship or collaboration.</p>
         </header>
         <div class="contact">
@@ -315,7 +313,6 @@
           <div class="direct reveal">
             <dl>
               <dt class="meta">Email</dt><dd><a class="email" href="mailto:drexonkelvix@gmail.com">drexonkelvix@gmail.com</a></dd>
-              <dt class="meta">Availability</dt><dd class="status" data-status>Open to freelance work and internships</dd>
               <dt class="meta">Elsewhere</dt><dd><ul id="socials"></ul></dd>
               <dd><a class="link" data-cv hidden download>Download my CV <i data-lucide="download" aria-hidden="true"></i></a></dd>
             </dl>
@@ -323,6 +320,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="meta">
@@ -347,8 +345,9 @@
   <script defer src="data/writeups.js"></script>
   <script defer src="data/certificates.js"></script>
   <script defer src="js/navigation.js"></script>
-  <script defer src="js/terminal.js"></script>
   <script defer src="js/contact.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="js/brands.js"></script>
+  <script defer src="js/enhance.js"></script>
 </body>
 </html>

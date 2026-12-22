@@ -75,7 +75,7 @@
       <article class="project reveal">
         <div class="frame${p.fit === "contain" ? " contain" : ""}"><img src="${esc(p.image)}" alt="${esc(p.name)} preview" loading="lazy" decoding="async"></div>
         <div>
-          <p class="meta">${num(i)} · ${esc(p.cat)} · ${esc(p.status)}</p>
+          <p class="meta">${num(i)} · ${esc(p.cat)}</p>
           <h3>${esc(p.name)}</h3>
           <p class="muted">${esc(p.desc)}</p>
           ${tags(p.tech)}
@@ -133,7 +133,7 @@
     const modal = $("#modal");
     $("#modalClose").addEventListener("click", () => modal.close());
     modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
-    DX.initNav(); DX.initTerminal(); DX.initContact();
+    DX.initNav(); DX.initContact();
     reveals();
     window.lucide?.createIcons();
   });

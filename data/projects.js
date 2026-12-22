@@ -1,9 +1,10 @@
 /* Projects. Leave github/demo "" until you have a real URL (no dead buttons are shown). */
 window.PROJECTS = [
+  /*
   {
     name: "H4CKSEC",
     cat: "Learning platform",
-    status: "Concept",
+    status: "PLANNING",
     tech: ["Web", "Labs", "AI"],
     image: "assets/projects/placeholder-h4cksec.svg",
     github: "",
@@ -13,7 +14,7 @@ window.PROJECTS = [
   {
     name: "CCD_HACKBOX",
     cat: "Security lab",
-    status: "In progress",
+    status: "IN_PROGRESS",
     tech: ["Linux", "Virtual machine", "Privilege escalation"],
     image: "assets/projects/ccdhackbox.jpeg",
     fit: "contain",
@@ -24,13 +25,13 @@ window.PROJECTS = [
   {
     name: "DREXON Portfolio",
     cat: "Website",
-    status: "In progress",
+    status: "IN_PROGRESS",
     tech: ["HTML", "CSS", "JavaScript"],
     image: "assets/projects/placeholder-portfolio.svg",
     github: "",
     demo: "https://drexon.drexonkelvix.workers.dev/",
     desc: "This site: a dependency-light personal portfolio with all content kept in simple data files."
-  }
+  }*/
 ];
 
 /* Planned ideas, not shown on the site yet:

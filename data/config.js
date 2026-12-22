@@ -21,5 +21,5 @@ window.CONFIG = {
   CONTACT_FORM_ENDPOINT: "",
 
   // Shows the empty "Your next certificate" slot. Set false to hide it from visitors.
-  SHOW_PLACEHOLDERS: true
+  SHOW_PLACEHOLDERS: false,
 };

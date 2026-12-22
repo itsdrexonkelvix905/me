@@ -61,85 +61,83 @@
     content="DREXON - Derek Johnson Elvis portfolio preview"
   >
 
-  <!-- STRUCTURED DATA: PERSON, WEBSITE AND PROFILE PAGE -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://drexon.ct.ws/#person",
-        "name": "Derek Johnson Elvis",
-        "alternateName": [
-          "DREXON",
-          "DREXON CYBER X"
-        ],
-        "url": "https://drexon.ct.ws/",
-        "image": "https://drexon.ct.ws/assets/profile/portrait.webp",
-        "description": "Computer Engineering student at Dar es Salaam Institute of Technology focused on cybersecurity, offensive security, web security, software development, AI engineering and automation.",
-        "jobTitle": "Computer Engineering Student",
-        "email": "drexonkelvix@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Dar es Salaam",
-          "addressCountry": "TZ"
-        },
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "Dar es Salaam Institute of Technology"
-        },
-        "knowsAbout": [
-          "Computer Engineering",
-          "Cybersecurity",
-          "Offensive Security",
-          "Web Security",
-          "Penetration Testing",
-          "Vulnerability Assessment",
-          "Linux",
-          "Artificial Intelligence",
-          "AI Agents",
-          "AI Automation",
-          "Software Development",
-          "Programming"
-        ],
-        "sameAs": [
-          "https://github.com/itsdrexonkelvix905",
-          "https://www.linkedin.com/in/derek-elvis-2813a63b2/",
-          "https://x.com/drexonkelvix905",
-          "https://www.facebook.com/share/1A4fjdP1wg/",
-          "https://www.instagram.com/drexonkelvix905/",
-          "https://youtube.com/@drexonkelvix905",
-          "https://t.me/dr3x0n",
-          "https://www.reddit.com/u/drexonkelvix905/"
-        ]
+  
+<!-- STRUCTURED DATA: PERSON + WEBSITE + PROFILE PAGE -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://drexon.ct.ws/#person",
+      "name": "Derek Johnson Elvis",
+      "alternateName": ["DREXON", "DREXON CYBER X"],
+      "url": "https://drexon.ct.ws/",
+      "image": "https://drexon.ct.ws/assets/profile/profile.png",
+      "description": "Computer Engineering student at Dar es Salaam Institute of Technology focused on cybersecurity, offensive security, penetration testing, software development and AI engineering.",
+      "jobTitle": "Computer Engineering Student",
+      "email": "drexonkelvix@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dar es Salaam",
+        "addressCountry": "TZ"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://drexon.ct.ws/#website",
-        "url": "https://drexon.ct.ws/",
-        "name": "DREXON",
-        "description": "Professional portfolio of Derek Johnson Elvis (DREXON), covering computer engineering, cybersecurity, software development and AI engineering.",
-        "publisher": {
-          "@id": "https://drexon.ct.ws/#person"
-        },
-        "inLanguage": "en"
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Dar es Salaam Institute of Technology"
       },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://drexon.ct.ws/#profile",
-        "url": "https://drexon.ct.ws/",
-        "name": "DREXON - Derek Johnson Elvis Portfolio",
-        "mainEntity": {
-          "@id": "https://drexon.ct.ws/#person"
-        },
-        "isPartOf": {
-          "@id": "https://drexon.ct.ws/#website"
-        },
-        "inLanguage": "en"
-      }
-    ]
-  }
-  </script>
+      "knowsAbout": [
+        "Computer Engineering",
+        "Cybersecurity",
+        "Offensive Security",
+        "Penetration Testing",
+        "Web Security",
+        "Vulnerability Assessment",
+        "Linux",
+        "Software Development",
+        "Artificial Intelligence",
+        "AI Engineering",
+        "AI Automation"
+      ],
+      "sameAs": [
+        "https://github.com/itsdrexonkelvix905",
+        "https://www.linkedin.com/in/derek-elvis-2813a63b2/",
+        "https://x.com/drexonkelvix905",
+        "https://www.facebook.com/share/1A4fjdP1wg/",
+        "https://www.instagram.com/drexonkelvix905/",
+        "https://youtube.com/@drexonkelvix905",
+        "https://t.me/dr3x0n",
+        "https://www.reddit.com/u/drexonkelvix905/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://drexon.ct.ws/#website",
+      "url": "https://drexon.ct.ws/",
+      "name": "DREXON",
+      "publisher": {
+        "@id": "https://drexon.ct.ws/#person"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://drexon.ct.ws/#profile",
+      "url": "https://drexon.ct.ws/",
+      "name": "DREXON | Derek Johnson Elvis Professional Portfolio",
+      "description": "Professional portfolio covering cybersecurity, computer engineering, software development and AI engineering.",
+      "mainEntity": {
+        "@id": "https://drexon.ct.ws/#person"
+      },
+      "isPartOf": {
+        "@id": "https://drexon.ct.ws/#website"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
 
   <!-- FAVICON -->
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
